@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>技藝競賽設計職群筆試</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #fff6f4 0%, #f5f3ff 48%, #f0fdf7 100%);
+      --card-bg: #ffffff;
+      --ink: #2b2640;
+      --ink-soft: #5c5675;
+      --border: #e9e4f5;
+
+      /* Macaron palette */
+      --lavender: #8b7cf6;
+      --lavender-dark: #6f5ee8;
+      --lavender-bg: #f1eeff;
+      --mint: #38b893;
+      --mint-dark: #259676;
+      --mint-bg: #e3faf2;
+      --peach: #f58a76;
+      --peach-dark: #e26d57;
+      --peach-bg: #fff0ec;
+      --butter: #e8a838;
+      --butter-bg: #fff8e1;
+      --sky: #5aa7e8;
+      --sky-bg: #e8f5ff;
+      --pink: #ec7ea8;
+      --pink-bg: #fff0f6;
+
+      /* Large readable base typography */
+      --fs-title: 2.15rem;
+      --fs-h2: 1.55rem;
+      --fs-question: 1.5rem;
+      --fs-option: 1.35rem;
+      --fs-body: 1.15rem;
+      --fs-small: 1rem;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-soft: 0 12px 32px rgba(111, 94, 232, 0.09);
+      --shadow-card: 0 6px 20px rgba(43, 38, 64, 0.06);
+    }
+
+    body.font-xl {
+      --fs-title: 2.45rem;
+      --fs-h2: 1.75rem;
+      --fs-question: 1.78rem;
+      --fs-option: 1.58rem;
+      --fs-body: 1.3rem;
+      --fs-small: 1.12rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--ink);
+      font-size: var(--fs-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    /* Top utility bar */
+    .top-utility {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .font-toggle-btn {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(43, 38, 64, 0.05);
+    }
+    .font-toggle-btn:hover {
+      border-color: var(--lavender);
+      background: var(--lavender-bg);
+    }
+
+    /* Hero header */
+    .hero-card {
+      background: linear-gradient(135deg, #efeaff 0%, #ffeef4 52%, #e6faf3 100%);
+      border: 2px solid #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--lavender-dark);
+      font-weight: 800;
+      font-size: var(--fs-small);
+      padding: 6px 18px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(111, 94, 232, 0.12);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: var(--fs-title);
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: var(--fs-body);
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: var(--fs-h2);
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 16px;
+    }
+
+    .section-tag {
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--sky-bg);
+      color: #2267a8;
+    }
+
+    /* Inputs */
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-group label {
+      font-weight: 800;
+      font-size: var(--fs-body);
+      color: var(--ink);
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1.25rem;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--ink);
+      background: #faf9ff;
+      border: 2.5px solid #dfd8f5;
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .text-input:focus {
+      background: #ffffff;
+      border-color: var(--lavender);
+      box-shadow: 0 0 0 4px rgba(139, 124, 246, 0.18);
+    }
+
+    /* Macaron choice pill buttons */
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      padding: 13px 22px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-family: inherit;
+      border-radius: var(--radius-md);
+      border: 2.5px solid #e3dcf5;
+      background: #faf9ff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .choice-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--lavender);
+      background: var(--lavender-bg);
+    }
+
+    .choice-btn.active {
+      background: var(--lavender);
+      border-color: var(--lavender-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(139, 124, 246, 0.32);
+    }
+
+    .choice-btn.range-all.active {
+      background: var(--mint);
+      border-color: var(--mint-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(56, 184, 147, 0.32);
+    }
+
+    .choice-btn.count-btn.active {
+      background: var(--peach);
+      border-color: var(--peach-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(245, 138, 118, 0.34);
+    }
+
+    .hint-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--butter-bg);
+      color: #7a5210;
+      font-size: var(--fs-small);
+      font-weight: 700;
+    }
+
+    /* Primary CTA */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 36px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      font-family: inherit;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--lavender) 0%, var(--pink) 100%);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(139, 124, 246, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(139, 124, 246, 0.42);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-family: inherit;
+      border: 2.5px solid #dcd4f5;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--lavender-bg);
+      border-color: var(--lavender);
+    }
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #38b893 0%, #4ec9a6 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 8px 20px rgba(56, 184, 147, 0.3);
+    }
+    .btn-mint:hover:not(:disabled) {
+      background: linear-gradient(135deg, #2ca682 0%, #3fb996 100%);
+      transform: translateY(-2px);
+    }
+
+    .btn-peach {
+      background: linear-gradient(135deg, #f58a76 0%, #f7a082 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 8px 20px rgba(245, 138, 118, 0.32);
+    }
+    .btn-peach:hover:not(:disabled) {
+      background: linear-gradient(135deg, #e7745e 0%, #ef8e6e 100%);
+      transform: translateY(-2px);
+    }
+
+    .btn-sky {
+      background: linear-gradient(135deg, #5aa7e8 0%, #75b9f0 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 8px 20px rgba(90, 167, 232, 0.3);
+    }
+    .btn-sky:hover:not(:disabled) {
+      background: linear-gradient(135deg, #4393da 0%, #5ea7e5 100%);
+      transform: translateY(-2px);
+    }
+
+    .start-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    /* Quiz Top Bar */
+    .quiz-topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: var(--fs-small);
+    }
+    .chip-lavender { background: var(--lavender-bg); color: var(--lavender-dark); }
+    .chip-mint { background: var(--mint-bg); color: var(--mint-dark); }
+    .chip-peach { background: var(--peach-bg); color: var(--peach-dark); }
+    .chip-sky { background: var(--sky-bg); color: #2267a8; }
+    .chip-butter { background: var(--butter-bg); color: #8c5a08; }
+
+    .timer-badge {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.2rem;
+      padding: 7px 16px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #ece7fa;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--mint) 0%, var(--lavender) 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Navigator Grid */
+    .nav-panel {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .nav-dot {
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid #e3dcf5;
+      background: #faf9ff;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-dot.answered {
+      background: var(--mint-bg);
+      border-color: var(--mint);
+      color: var(--mint-dark);
+    }
+    .nav-dot.current {
+      background: var(--lavender);
+      border-color: var(--lavender-dark);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    /* Question Display */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .q-stem {
+      font-size: var(--fs-question);
+      font-weight: 700;
+      line-height: 1.85;
+      color: var(--ink);
+      margin-bottom: 20px;
+      word-break: break-word;
+    }
+
+    .inline-img-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1.5px solid #dfd8f5;
+      border-radius: 10px;
+      padding: 4px 8px;
+      margin: 2px 6px;
+      vertical-align: middle;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .inline-img-wrap img {
+      display: block;
+      max-height: 58px;
+      min-height: 26px;
+      width: auto;
+      max-width: 280px;
+      object-fit: contain;
+    }
+
+    .block-img-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      border: 2px solid #e6e0f5;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 14px 0 22px;
+      box-shadow: 0 3px 10px rgba(43, 38, 64, 0.04);
+    }
+    .block-img-wrap img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      max-height: 320px;
+      object-fit: contain;
+    }
+
+    .code-block {
+      background: #f8f7fc;
+      border: 2px solid #dfd8f5;
+      border-left: 6px solid var(--lavender);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin: 14px 0 22px;
+      font-family: "JetBrains Mono", "Consolas", "Courier New", monospace;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: #241f3d;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    /* Math fraction styling for Q223 */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.15;
+    }
+    .frac .num {
+      border-bottom: 2px solid currentColor;
+      padding: 0 6px 2px;
+    }
+    .frac .den {
+      padding: 2px 6px 0;
+    }
+
+    /* Vertical Options List (直行排列) */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      background: #fcfbff;
+      border: 2.5px solid #e4def5;
+      border-radius: var(--radius-md);
+      font-size: var(--fs-option);
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      line-height: 1.6;
+    }
+
+    .option-card:hover {
+      background: var(--lavender-bg);
+      border-color: var(--lavender);
+      transform: translateX(4px);
+    }
+
+    .option-card.selected {
+      background: var(--lavender-bg);
+      border-color: var(--lavender-dark);
+      box-shadow: 0 6px 18px rgba(111, 94, 232, 0.2);
+    }
+
+    .opt-num {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #d5ccf2;
+      color: var(--lavender-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .option-card.selected .opt-num {
+      background: var(--lavender-dark);
+      border-color: var(--lavender-dark);
+      color: #ffffff;
+    }
+
+    .opt-img-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1.5px solid #e2dcf2;
+      border-radius: 10px;
+      padding: 6px 12px;
+      min-width: 56px;
+      min-height: 44px;
+    }
+    .opt-img-box img {
+      display: block;
+      min-height: 30px;
+      max-height: 76px;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+    }
+
+    /* Bottom Quiz Actions */
+    .quiz-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 2px dashed var(--border);
+    }
+
+    /* Results Screen */
+    .score-hero {
+      background: linear-gradient(135deg, #e5fbf3 0%, #f1eeff 52%, #fff2ec 100%);
+      border: 2px solid #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 24px;
+    }
+
+    .score-big {
+      font-size: 4rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--lavender-dark);
+      margin: 8px 0;
+    }
+
+    .score-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* Review Cards */
+    .review-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .review-card.is-correct {
+      border-left: 8px solid var(--mint);
+    }
+    .review-card.is-wrong {
+      border-left: 8px solid var(--peach);
+    }
+
+    .review-opt {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 2px solid #ece8f6;
+      background: #fcfbff;
+      font-size: var(--fs-option);
+      font-weight: 600;
+      line-height: 1.55;
+    }
+    .review-opt.opt-correct {
+      background: var(--mint-bg);
+      border-color: var(--mint);
+      color: #125842;
+      font-weight: 800;
+    }
+    .review-opt.opt-wrong-pick {
+      background: var(--peach-bg);
+      border-color: var(--peach);
+      color: #962f1d;
+      font-weight: 800;
+    }
+
+    .exp-box {
+      margin-top: 16px;
+      padding: 16px 20px;
+      background: var(--butter-bg);
+      border: 2px solid #f5dca0;
+      border-radius: var(--radius-md);
+      font-size: var(--fs-body);
+      line-height: 1.75;
+      color: #5c3e08;
+    }
+    .exp-box strong {
+      color: #3d2803;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 38, 64, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(43, 38, 64, 0.25);
+      text-align: center;
+    }
+    .modal-box h3 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      z-index: 120;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 680px) {
+      .container { padding: 14px 12px 48px; }
+      .card, .hero-card, .score-hero { padding: 20px 16px; }
+      .input-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 1.7rem; }
+      .q-stem { font-size: 1.3rem; }
+      .option-card, .review-opt { font-size: 1.15rem; padding: 13px 14px; }
+      .quiz-footer { justify-content: center; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; font-size: 12pt !important; }
+      .top-utility, .export-bar, .filter-tabs, .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .score-hero, .review-card { box-shadow: none !important; border: 1.5px solid #cccccc !important; }
+      .review-card { page-break-inside: avoid; break-inside: avoid; margin-bottom: 14px; padding: 14px; }
+      .q-stem { font-size: 13pt !important; }
+      .review-opt { font-size: 11.5pt !important; padding: 8px 12px !important; }
+      .exp-box { font-size: 11pt !important; padding: 10px 14px !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-utility no-print">
+      <button type="button" id="fontToggleBtn" class="font-toggle-btn">🔤 切換特大字體</button>
+    </div>
+
+    <!-- VIEW 1: HOME / SETUP -->
+    <section id="homeView">
+      <div class="hero-card">
+        <div class="hero-badge">桃園市 114 學年度國民中學技藝競賽・設計職群 250 題庫</div>
+        <h1 class="hero-title">技藝競賽設計職群筆試</h1>
+        <p class="hero-sub">隨機抽題不重複・保留原始選項順序・完整圖形呈現・自動批改詳解與匯出</p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-label">
+          <span>👤 考生資料</span>
+          <span class="section-tag">成績單與匯出檔案使用</span>
+        </h2>
+        <div class="input-grid">
+          <div class="field-group">
+            <label for="studentIdInput">學號</label>
+            <input type="text" id="studentIdInput" class="text-input" placeholder="請輸入學號（例如：1140101）" autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label for="studentNameInput">姓名</label>
+            <input type="text" id="studentNameInput" class="text-input" placeholder="請輸入姓名（例如：王小明）" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-label">
+          <span>📚 選擇出題範圍（可複選）</span>
+          <span class="section-tag" id="poolCountBadge">目前已選範圍：250 題</span>
+        </h2>
+        <div class="pill-grid" id="rangeButtons">
+          <button type="button" class="choice-btn range-all active" data-range="all">✨ 全選 (1～250 題)</button>
+          <button type="button" class="choice-btn" data-range="1-50">1～50 題</button>
+          <button type="button" class="choice-btn" data-range="51-100">51～100 題</button>
+          <button type="button" class="choice-btn" data-range="101-150">101～150 題</button>
+          <button type="button" class="choice-btn" data-range="151-200">151～200 題</button>
+          <button type="button" class="choice-btn" data-range="201-250">201～250 題</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-label">
+          <span>📝 選擇測驗題數（預設 50 題）</span>
+          <span class="section-tag" id="drawCountBadge">本次將抽出：50 題</span>
+        </h2>
+        <div class="pill-grid" id="countButtons">
+          <button type="button" class="choice-btn count-btn" data-count="10">10 題</button>
+          <button type="button" class="choice-btn count-btn" data-count="20">20 題</button>
+          <button type="button" class="choice-btn count-btn" data-count="30">30 題</button>
+          <button type="button" class="choice-btn count-btn active" data-count="50">50 題（預設）</button>
+          <button type="button" class="choice-btn count-btn" data-count="100">100 題</button>
+          <button type="button" class="choice-btn count-btn" data-count="all">全部題目</button>
+        </div>
+        <div class="hint-box" id="setupHint">
+          💡 系統將從您選擇的範圍中隨機抽出不重複題目，並維持原始題庫 (1)(2)(3)(4) 選項順序不更動。
+        </div>
+      </div>
+
+      <div class="start-row">
+        <button type="button" id="startQuizBtn" class="btn-primary">🚀 開始測驗（進入第 1 題）</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ IN PROGRESS -->
+    <section id="quizView" class="hidden">
+      <div class="quiz-topbar">
+        <div class="meta-chips">
+          <span class="chip chip-sky" id="quizStudentBadge">👤 考生</span>
+          <span class="chip chip-lavender" id="quizProgressBadge">第 1 / 50 題</span>
+          <span class="chip chip-mint" id="quizAnsweredBadge">已作答 0 / 50</span>
+        </div>
+        <div class="meta-chips">
+          <span class="chip chip-peach timer-badge" id="timerBadge">⏱ 00:00</span>
+          <button type="button" id="toggleNavBtn" class="btn-secondary" style="padding:8px 16px;font-size:1rem;">📋 題號總覽</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressBar" style="width: 2%;"></div>
+        </div>
+      </div>
+
+      <div id="navPanel" class="nav-panel hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong>點擊題號可快速跳轉（綠色＝已作答、紫色＝目前題目）</strong>
+          <button type="button" id="closeNavBtn" class="font-toggle-btn">✕ 收合</button>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+      </div>
+
+      <div class="card" id="questionCard">
+        <div class="q-header">
+          <div class="meta-chips">
+            <span class="chip chip-lavender" id="qIndexChip" style="font-size:1.15rem;">第 1 題</span>
+            <span class="chip chip-butter" id="qOrigIdChip">原題庫第 1 題</span>
+          </div>
+          <span class="chip chip-mint hidden" id="qAnsweredChip">✓ 已選擇答案</span>
+        </div>
+
+        <div class="q-stem" id="qStem"></div>
+        <div id="qMediaArea"></div>
+        <div class="options-list" id="qOptionsList"></div>
+
+        <div class="quiz-footer">
+          <button type="button" id="prevBtn" class="btn-secondary">⬅ 上一頁</button>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" id="nextBtn" class="btn-secondary btn-sky">下一頁 ➡</button>
+            <button type="button" id="submitBtn" class="btn-secondary btn-peach">✅ 繳交試卷</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS & EXPLANATIONS -->
+    <section id="resultView" class="hidden">
+      <div id="pdfExportRoot">
+        <div class="score-hero">
+          <div class="hero-badge">技藝競賽設計職群筆試・測驗成績與詳解</div>
+          <div class="score-big" id="scoreBig">0 分</div>
+          <div style="font-size:1.3rem;font-weight:800;color:var(--ink);" id="scoreSubText">答對 0 / 50 題</div>
+
+          <div class="score-stats" id="scoreMetaChips"></div>
+
+          <div class="export-bar no-print">
+            <button type="button" id="downloadPdfBtn" class="btn-secondary btn-peach">📄 下載 PDF 檔</button>
+            <button type="button" id="printPdfBtn" class="btn-secondary btn-sky">🖨️ 列印 / 另存 PDF</button>
+            <button type="button" id="downloadCsvBtn" class="btn-secondary btn-mint">📊 下載 CSV 檔</button>
+            <button type="button" id="retryWrongBtn" class="btn-secondary">🔁 錯題重練</button>
+            <button type="button" id="backHomeBtn" class="btn-secondary">🏠 重新測驗</button>
+          </div>
+        </div>
+
+        <div class="filter-tabs no-print" id="reviewFilterTabs">
+          <button type="button" class="choice-btn active" data-filter="all">全部題目</button>
+          <button type="button" class="choice-btn" data-filter="wrong">僅看錯題</button>
+          <button type="button" class="choice-btn" data-filter="correct">僅看答對</button>
+          <button type="button" class="choice-btn" data-filter="unanswered">未作答</button>
+        </div>
+
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- In-page Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 id="modalTitle">確定要繳交試卷嗎？</h3>
+      <p id="modalMessage" style="font-size:1.15rem;color:var(--ink-soft);margin:0;"></p>
+      <div class="modal-actions">
+        <button type="button" id="modalCancelBtn" class="btn-secondary">繼續作答</button>
+        <button type="button" id="modalConfirmBtn" class="btn-secondary btn-peach">確定繳交</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const QUESTION_BANK = [{"id": 1, "ans": 3, "stem": "廣告插圖設計的目的在下列敘述中何者不正確", "options": ["達到吸引讀者注意廣告的功能", "幫助讀者理解廣告的功能", "主要為填補版面的功能", "將讀者視線引導至文案的功能"], "exp": "廣告插圖的核心目的為吸引讀者注意、幫助理解商品訊息並引導視線至文案，絕非僅為了「填補版面」的空白，故選項 (3) 不正確。"}, {"id": 2, "ans": 4, "stem": "廣告中的主標題應該", "options": ["用鮮豔的顏色", "用黑體字", "絕對大於其他文字", "要簡潔、有說服力"], "exp": "廣告主標題是一眼決定讀者是否繼續閱讀的關鍵，因此最重要的原則是「簡潔、有說服力」，不必然要鮮豔或只用黑體字。"}, {"id": 3, "ans": 3, "stem": "POP 廣告具有多樣性，在賣場的效果", "options": ["專為製造熱鬧氣氛", "不太容易引起消費者注意", "會誘導衝動購買", "無關消費者產生購買意願"], "exp": "POP（購買點廣告）設置於賣場陳列現場，最大的行銷效果是即時吸引目光並「誘導消費者產生衝動購買」。"}, {"id": 4, "ans": 3, "stem": "雜誌廣告具下列何者特性", "options": ["較容易引起商品購買慾望", "閱讀者經濟水平較其他媒體閱讀者高", "較易獨佔版面防止其他廣告干擾", "廣告壽命較短"], "exp": "雜誌通常以跨頁或全頁精美印刷呈現單一廣告，壽命較報紙長且「較易獨佔版面防止其他廣告干擾」。"}, {"id": 5, "ans": 1, "stem": "商品刊登報紙廣告的主要目的是", "options": ["促進商品銷售", "美化報紙版面", "提振經濟", "增加閱報率"], "exp": "商業性報紙廣告最直接的核心目的即為傳達促銷或新品資訊以「促進商品銷售」。"}, {"id": 6, "ans": 2, "stem": "百貨公司化妝品發表會屬於", "options": ["贊助活動", "促銷活動", "表演活動", "作秀活動"], "exp": "百貨公司舉辦化妝品發表會旨在現場展示新品、提供試用體驗以刺激購買，屬於「促銷活動」。"}, {"id": 7, "ans": 3, "stem": "所謂廣告，就是（　）之間的媒介物。", "options": ["廣告主與廣告公司", "廣告主與電視公司", "廣告主與消費者", "廣告公司與消費者"], "exp": "廣告係由廣告主付費、透過大眾媒體傳遞商品與品牌資訊給消費大眾，是「廣告主與消費者」之間的溝通媒介物。"}, {"id": 8, "ans": 2, "stem": "哪種媒體是因為遠看及動看，所以必須要有強而有力的明快說服效果？", "options": ["報紙", "海報", "雜誌", "月曆"], "exp": "「海報」常張貼於街頭、車站或商場，觀眾多為遠距離觀看且處於移動狀態（遠看及動看），因此必須具備強烈視覺衝擊與明快的說服效果。"}, {"id": 9, "ans": 1, "stem": "（　）是廠商或商品的標誌。", "options": ["商標", "插圖", "造型", "標準色"], "exp": "「商標（Logo／Trademark）」是代表廠商、企業或商品身分的專屬視覺標誌，具有識別與法律保護效力。"}, {"id": 10, "ans": 4, "stem": "廣告表現中要應用攝影圖片時，以下何種方式是違法的", "options": ["請攝影師自行設計拍攝", "從合法光碟圖庫中取用", "向正片出租中心承租", "從網路直接下載使用"], "exp": "未經授權「從網路直接下載使用」他人攝影圖片作為商業廣告用途，會侵害著作權，屬於違法行為。"}, {"id": 11, "ans": 3, "stem": "日本色研（PCCS）有（　）個色相。", "options": ["10", "12", "24", "100"], "exp": "日本色研配色體系（PCCS）的色相環共劃分為「24 個色相」（以紅、黃、綠、藍四心理原色為基礎細分）。"}, {"id": 12, "ans": 4, "stem": "艾雪作品中不常應用的基本設計方法為下列何者", "options": ["數列漸變", "座標變形", "二方或四方連續", "黃金分割"], "exp": "荷蘭錯覺藝術大師艾雪（M. C. Escher）擅長數列漸變、座標變形、二方／四方連續鑲嵌與矛盾空間，較不以「黃金分割」作為主要設計方法。"}, {"id": 13, "ans": 4, "stem": "在大自然的景像中常可發現碎形的現象，但下列何者為非？", "options": ["海岸線", "雪花", "雲朵", "麥田"], "exp": "碎形（Fractal）指局部與整體具高度自相似性的自然幾何結構（如海岸線、雪花、雲朵、蕨類葉片）；「麥田」為人造整齊農地，非自然碎形現象。"}, {"id": 14, "ans": 3, "stem": "印刷用紙的計算單位為令，一令等於（　）張全開紙。", "options": ["300", "400", "500", "600"], "exp": "印刷業計算紙張數量的標準單位為「令（Ream）」，一令固定等於「500 張全開紙」。"}, {"id": 15, "ans": 3, "stem": "下列何者不是點陣繪圖軟體？", "options": ["Adobe Photoshop", "Ulead PhotoImpact", "Adobe Illustrator", "Corel Painter"], "exp": "Photoshop、PhotoImpact 與 Painter 皆以像素構成影像，屬於點陣繪圖軟體；「Adobe Illustrator」則是以數學路徑繪製的向量繪圖軟體。"}, {"id": 16, "ans": 3, "stem": "下列何者不是向量繪圖軟體？", "options": ["Adobe Illustrator", "Adobe Freehand", "Ulead PhotoImpact", "Corel Draw"], "exp": "Illustrator、Freehand 與 CorelDraw 皆為向量繪圖軟體；「Ulead PhotoImpact」則是影像編修用的點陣繪圖軟體。"}, {"id": 17, "ans": 4, "stem": "下列何者為向量繪圖適用的作業？", "options": ["版面設計", "文字設計", "LOGO設計", "以上皆是"], "exp": "向量繪圖放大縮小不失真、線條銳利精確，非常適用於「版面設計、文字設計、LOGO 設計（以上皆是）」。"}, {"id": 18, "ans": 2, "stem": "以圖像或文字呈現之色盲檢驗圖形，主要是運用何種視覺特性？", "options": ["點的大小", "點的顏色", "點的方向", "點的質感"], "exp": "色盲檢驗圖（如石原氏色盲檢測圖）由大小與排列相近的圓點組成，利用不同色相「點的顏色」差異來辨識隱藏數字或圖形。"}, {"id": 19, "ans": 1, "stem": "對於設計的原理原則，下列敘述何者不正確", "options": ["同樣的形式有層次的重覆出現在相鄰的時間或空間謂之「漸層」", "把同性質或類似的東西配在一起雖然有一些差異，但仍有和諧的美感謂之「調和」", "在物體或圖形的中央設定一道軸心，而使上下或左右完全或幾乎完全同形者謂之「對稱」", "左右兩邊的形式不同，但其份量令人感覺相同或接近相同以保持平均狀態謂之「均衡」"], "exp": "同樣的形式重複出現在相鄰時間或空間稱為「反覆（重複）」或「律動」；「漸層」則須具備大小、方向或色彩等規律漸進的變化，故選項 (1) 不正確。"}, {"id": 20, "ans": 2, "stem": "能夠表現運動感造形的是何種構成方法", "options": ["對稱", "漸層", "平衡", "調和"], "exp": "「漸層」透過形狀、大小、位置或色彩由小到大、由疏到密等規律遞變，最能引導視覺流動並表現出「運動感」造形。"}, {"id": 21, "ans": 3, "stem": "傑倫在廣告公司擔任創意指導，創意部門為了某廣告案的創意舉行動腦會議，傑倫採用「腦力激盪法」來激發大家的創意，下列情形何者正確？", "options": ["強調創意性，會議沒有主持人與記錄員", "會議前，傑倫說明「腦力激盪法」的意義與方法，主要是重「質」而不重「量」", "會議過程中，忠憲說出了「小鮮肉」，大家熱烈迴響、討論愉快", "這種屬於創意的會議，應只限創意部人員參加"], "exp": "腦力激盪法強調「重『量』不重『質』、延遲批判、鼓勵自由聯想與搭便車延伸」，會議需有主持人與記錄員，且歡迎跨部門參加；故選項 (3) 熱烈迴響、愉快討論最符合原則。"}, {"id": 22, "ans": 1, "stem": "在創意發想及造形設計的技術表現上，為擴大思考空間，增強後續思考能量，首先要進行下列何種思考？", "options": ["水平思考", "垂直思考", "六頂思考帽法", "5W2H 七何分析法"], "exp": "創意發想初期為了打破思維框架、廣度探索各種可能方向，首要進行的是發散性的「水平思考（橫向思考）」。"}, {"id": 23, "ans": 2, "stem": "在設計方法中，K.J.法指的是", "options": ["腦力激盪法", "分類法", "水平思考法", "屬性列舉法"], "exp": "由日本川喜田二郎發明的「K.J. 法（親和圖法）」，是將大量零散構想寫在卡片上再依關聯性歸納整理的「分類法」。"}, {"id": 24, "ans": 4, "stem": "下列何種作業情況可以利用圖像處理軟體來完成？", "options": ["將被拍攝者的衣服色彩進行修改", "拍攝光源不盡理想", "讓天空中加入飛碟", "以上皆可"], "exp": "圖像處理軟體（如 Photoshop）可進行局部調色、曝光光影修正以及去背合成飛碟等特效，故「以上皆可」。"}, {"id": 25, "ans": 3, "stem": "創意思考的發展，利用毫無關連意念找出共通處，並加以類比、組合而產生新概念的構想技術為", "options": ["水平思考", "垂直思考", "聯想法", "實驗法"], "exp": "將看似毫無關連的事物或意念尋找共通點，透過類比、移花接木與組合激盪出全新概念的技術稱為「聯想法」。"}, {"id": 26, "ans": 3, "stem": "下列何者不是常見的電腦影像檔案格式？", "options": ["TIFF", "EPS", "TEXT", "JPEG"], "exp": "TIFF、EPS、JPEG 皆為常見的電腦影像／圖形檔案格式；「TEXT（.txt）」為純文字檔案格式，非影像格式。"}, {"id": 27, "ans": 2, "stem": "數位影像的基本單位「pixel」其形狀是", "options": ["圓形", "方形", "三角形", "菱形"], "exp": "數位點陣影像的最小基本組成單位為像素「pixel」，其標準幾何形狀為「方形（正方形）」格點。"}, {"id": 28, "ans": 1, "stem": "印刷品網線數的英文簡稱為", "options": ["lpi", "dpi", "ppi", "cpi"], "exp": "印刷品網點精細度以每英吋的網線數計算，英文簡稱為「lpi（lines per inch）」。"}, {"id": 29, "ans": 2, "stem": "每英吋中所含的像素數量為影像解析度的單位，其英文簡稱為", "options": ["lpi", "ppi", "lpi", "cpi"], "exp": "數位影像解析度以每英吋包含的像素數量表示，英文簡稱為「ppi（pixels per inch）」。"}, {"id": 30, "ans": 4, "stem": "一英吋中的像素愈多，則此圖的解析度愈", "options": ["無法判斷", "低", "不一定", "高"], "exp": "每英吋內包含的像素點數愈多，畫面細節愈豐富細膩，代表此圖的解析度愈「高」。"}, {"id": 31, "ans": 1, "stem": "1016dpi 相當於每公分有", "options": ["400 點", "1016 點", "500 點", "600點"], "exp": "1 英吋 ＝ 2.54 公分，1016 dpi ÷ 2.54 cm/inch ＝「400 點／公分」。"}, {"id": 32, "ans": 2, "stem": "下列何種原稿在掃描時要去除網花", "options": ["照片", "印刷品", "正片", "線條稿"], "exp": "已印製完成的「印刷品」原稿本身已帶有網點結構，再次掃描時網點會與掃描取樣格線干涉產生錯網（莫爾條紋），故掃描時必須執行「去除網花」處理。"}, {"id": 33, "ans": 3, "stem": "下列對於點陣圖和向量圖的敘述何者為非？", "options": ["能細微的表現色彩階調，適合用於色彩複雜的圖為點陣圖", "以數學運算方式來記錄圖形，放大後不失真的為向量圖", "適合用於輪廓清晰、要求精確線條者為點陣圖", "向量圖常見副檔名為.ai、.cdr 等"], "exp": "輪廓清晰、要求精確線條（如商標、插畫、工程圖）適合使用「向量圖」而非點陣圖，故選項 (3) 敘述為非。"}, {"id": 34, "ans": 1, "stem": "最早使用平面設計(graphic design)這個英文術語的是", "options": ["美國人威廉‧阿迪遜", "英國人威廉‧莫利斯", "德國人德威‧金斯", "瑞士人尤特里‧葛瑞特"], "exp": "「平面設計（Graphic Design）」一詞最早由美國書籍與字體設計師「威廉‧阿迪遜（William Addison Dwiggins）」於 1922 年提出使用。"}, {"id": 35, "ans": 4, "stem": "有關下圖文件敘述，下列何者錯誤？", "options": ["1 為裁切標記", "2 為出血標記", "3 為對位標記", "4 號色塊未做出血"], "blockImg": "p3_Image25", "exp": "觀察附圖：1 為裁切標記（內線）、2 為出血標記（外線）、3 為十字圓圈對位標記；而 4 號黑色色塊已完整延伸至最外圍的出血標記線外，代表「有做出血」，故選項 (4)「未做出血」錯誤。"}, {"id": 36, "ans": 2, "stem": "關於影像儲存格式，下列何者具高壓縮效率，且因採用破壞性壓縮，會造成影像品質流失？", "options": ["TIFF", "JPEG", "PNG", "EPS"], "exp": "「JPEG（.jpg）」採用破壞性壓縮演算法，檔案體積小、壓縮效率高，但過度壓縮或重複存檔會造成影像品質流失。"}, {"id": 37, "ans": 1, "stem": "下列哪一種檔案格式具有可壓縮、保密性、跨平台、跨軟體並具有免費的 Reader，已被多數人開始當成檔案交換的標準格式？", "options": ["PDF", "JPG", "TIFF", "DOC"], "exp": "「PDF（Portable Document Format）」由 Adobe 開發，具備高壓縮率、加密保密、跨平台不跑版與免費 Reader 檢視等特性，已成為全球電子檔案交換標準。"}, {"id": 38, "ans": 1, "stem": "字體的高度不變，寬度變窄為", "options": ["長體字", "平體字", "斜體字", "變體字"], "exp": "字體變形中，高度不變、寬度變窄使字形顯得修長者稱為「長體字」；寬度不變、高度變矮者則稱為平體字。"}, {"id": 39, "ans": 2, "stem": "平 3 是字的上下方向縮小", "options": ["三分之一", "30%", "3 級", "3 點"], "exp": "傳統照相打字變體規格中，平 1 縮小 10%、平 2 縮小 20%、「平 3」即表示將字的上下方向（高度）縮小「30%」。"}, {"id": 40, "ans": 1, "stem": "中文字中直劃、橫劃粗細皆相同的是下列何種字體？", "options": ["圓體", "明體", "隸體", "楷體"], "exp": "「圓體」與黑體皆屬於等線體，其中文字的直劃與橫劃粗細一致（明體則是直粗橫細、隸體與楷體具有書法筆劃粗細變化）。"}, {"id": 41, "ans": 3, "stem": "不適合做反白字，因為橫線太細可能會看不清楚的是下列何種字體？", "options": ["標楷體", "粗黑體", "細明體", "綜藝體"], "exp": "「細明體」的橫劃筆觸非常纖細，在深色底上做反白字印刷時容易因油墨擴散（網點擴大）而糊掉或斷線看不清楚。"}, {"id": 42, "ans": 3, "stem": "橫排書通常是", "options": ["上開書", "下開書", "左開書", "右開書"], "exp": "中英文橫排書籍由左向右閱讀，裝訂線在左側，翻頁方向向左翻開，稱為「左開書」（直排中文書則為右開書）。"}, {"id": 43, "ans": 3, "stem": "版心是指", "options": ["裁切的面積", "設計稿的面積", "文字排列的面積", "封面的面積"], "exp": "書籍版面結構中，扣除上下左右留白（天頭、地腳、訂口、切口）後，實際容納「文字排列的面積」稱為「版心」。"}, {"id": 44, "ans": 2, "stem": "中式右翻版本的版心與餘白，通常天頭留空比地腳", "options": ["小", "大", "相同", "隨意"], "exp": "傳統中式右翻書籍版面講求視覺穩定與眉批空間，通常上方「天頭」的留白比下方「地腳」要「大」。"}, {"id": 45, "ans": 4, "stem": "視覺設計形成的三要素中不包括", "options": ["色彩", "形態", "質感", "比例"], "exp": "構成視覺設計最核心的三大造形要素為「色彩、形態、質感」；「比例」屬於美的形式原理，而非構成三要素。"}, {"id": 46, "ans": 4, "stem": "直線並沒有給人下列何種感覺？", "options": ["延伸", "剛直", "明確", "感性"], "exp": "直線具有延伸、剛直、明確、理性與男性化的視覺感受；「感性」與柔和則是曲線的視覺特質。"}, {"id": 47, "ans": 2, "stem": "在 CIS 設計規畫中，常以活潑性或擬人化的造形設計表現企業特質或精神理念，此基本設計要素為", "options": ["象徵圖形", "吉祥物", "色彩計畫", "標準字"], "exp": "在企業識別系統（CIS）視覺設計中，常設計可愛活潑或擬人化的角色來拉近與消費者距離、傳遞品牌精神，稱為「吉祥物（企業角色）」。"}, {"id": 48, "ans": 3, "stem": "企業識別系統設計之基本設計要素，包括企業標誌、企業名稱、標準字、企業色彩及", "options": ["企業名片", "運輸工具", "企業標語", "制服"], "exp": "CIS 基本設計要素包含企業標誌、標準字、企業色彩、象徵圖形、吉祥物與「企業標語」等；名片、運輸工具、制服則屬於「應用設計系統」。"}, {"id": 49, "ans": 3, "stem": "「文藝復興」這個詞彙的含意為", "options": ["破壞，建構", "人文，藝術", "重生，復活", "文明，啟蒙"], "exp": "「文藝復興（Renaissance）」源自法文，原意為「重生、復活」，象徵古希臘羅馬人文精神與藝術的再生。"}, {"id": 50, "ans": 2, "stem": "點移動時所經過的軌跡是為", "options": ["點", "線", "面", "體"], "exp": "幾何學與造形定義中，點移動時所經過的連續軌跡形成「線」，線移動形成面，面移動形成體。"}, {"id": 51, "ans": 1, "stem": "「少即是多」是（　）所提出的銘言。", "options": ["密斯凡德洛", "魯斯", "蘇利文", "萊特"], "exp": "「少即是多（Less is More）」是現代主義建築大師、包浩斯最後一任校長「密斯凡德洛（Mies van der Rohe）」最著名的設計銘言。"}, {"id": 52, "ans": 2, "stem": "下列何種線條容易產生動感的效果", "options": ["直線", "曲線", "折線", "虛線"], "exp": "「曲線」具有柔和的轉折與連續流動性，相較於靜止的直線，最容易在視覺上產生「動感」與韻律效果。"}, {"id": 53, "ans": 3, "stem": "二十世紀初期著名的藝術家馬利內提是屬於下列何派的藝術家，對設計活動有著重要的影響", "options": ["野獸派", "立體派", "未來派", "印象派"], "exp": "義大利詩人兼藝術家「馬利內提（Filippo Tommaso Marinetti）」於 1909 年發表《未來主義宣言》，是「未來派（未來主義）」的創始人。"}, {"id": 54, "ans": 2, "stem": "味全的 CI 設計是以五個圓圈呈 W 形，象徵五味俱全，其設計師為", "options": ["福田繁雄", "大智浩", "安藤忠雄", "村上隆"], "exp": "味全食品經典的五個紅圓點組成的 W 形企業標誌（象徵五味俱全），是由日本著名設計大師「大智浩」所設計。"}, {"id": 55, "ans": 1, "stem": "交通標誌的警告標誌是用何種形？", "options": ["三角形", "圓形", "方形", "渦形"], "exp": "依道路交通標誌設置規則：「三角形」為警告標誌、圓形為禁制標誌、方形為指示標誌。"}, {"id": 56, "ans": 1, "stem": "兩線相遇或交叉之處為", "options": ["點", "線", "面", "體"], "exp": "在幾何與平面構成中，兩條線條相遇或交叉的接觸位置稱為「點」。"}, {"id": 57, "ans": 1, "stem": "阿基米德渦線與下列何者有關？", "options": ["隱藏著黃金比的關係", "隨機的或偶然的", "直線與曲線交替出現", "非等比級數亦非等差級數"], "exp": "依本題庫標準定義，阿基米德渦線（等距螺線）與對數螺線等自然螺線於設計學考題中常被歸納與比例美學關聯，題庫標準答案為 (1)「隱藏著黃金比的關係」。"}, {"id": 58, "ans": 1, "stem": "設計構成要素中最小的單位是", "options": ["點", "線", "面", "體"], "exp": "設計造形構成要素依維度由小到大為「點」、線、面、體，其中最小的單位是「點」。"}, {"id": 59, "ans": 3, "stem": "在設計原理中，以中央設一縱軸，而左右或上下完全同形，稱之為", "options": ["律動", "漸層", "對稱", "對比"], "exp": "在美的形式原理中，以中央設定一縱軸（或橫軸）使左右或上下形狀完全相同者，稱為「對稱」。"}, {"id": 60, "ans": 4, "stem": "一般而言，點的位置放於何方是最穩定，且具有放射的力量", "options": ["上方", "下方", "左方", "中央"], "exp": "點置於畫面的「中央」時，與四周邊界距離相等，視覺受力最平均穩定，且具有向四周集中或放射的力量。"}, {"id": 61, "ans": 2, "stem": "威廉‧莫里斯與其好友韋伯共同設計建造的設計史上有名的房子稱之為", "options": ["白色之家", "紅色之家", "藍色之家", "黃色之家"], "exp": "英國美術工藝運動先驅威廉‧莫里斯（William Morris）與建築師好友菲利普‧韋伯共同設計建造的經典紅磚住宅稱為「紅色之家（Red House）」。"}, {"id": 62, "ans": 2, "stem": "粗細不等，但長度相等的線條感覺上", "options": ["粗較長", "細較長", "一樣長", "不一定"], "exp": "視覺錯視現象中，兩條實際長度相等但粗細不同的線條並置時，視覺上「細的線條感覺較長」（粗線顯得較短鈍）。"}, {"id": 63, "ans": 1, "stem": "兩個相等的圓被大小不同的圓包圍時，大圓內的圓顯得", "options": ["較小", "較大", "一樣", "變形"], "exp": "此為著名的「艾賓浩斯錯覺（大小對比錯視）」：兩個相等的圓分別被大圓和小圓包圍時，大圓內的圓因對比效應顯得「較小」。"}, {"id": 64, "ans": 1, "stem": "下列何者不是線的特質？", "options": ["體積", "粗細", "方向", "角度"], "exp": "線屬於一度空間的造形元素，具有長度、粗細、方向、角度與質感等特質，但不具備三度空間的「體積」。"}, {"id": 65, "ans": 2, "stem": "自由曲線通常具有（　）的感覺。", "options": ["硬直", "活潑", "單調", "刻板"], "exp": "「自由曲線」不拘泥於固定圓規幾何規則，流暢自然，通常具有「活潑」、奔放與富生命力的感覺。"}, {"id": 66, "ans": 3, "stem": "就線的基本方向，如為斜角方向，則較會引起何種心理效果", "options": ["權威", "靜寂", "動態", "呆板"], "exp": "水平線給人靜寂平穩感、垂直線給人莊嚴權威感，而「斜角方向（斜線）」因不穩定與傾斜張力，最容易引起「動態」與速度的心理效果。"}, {"id": 67, "ans": 4, "stem": "新藝術的風格中，下列何者非其主要表現材料", "options": ["鐵", "玻璃", "木材", "塑膠"], "exp": "19 世紀末至 20 世紀初的「新藝術（Art Nouveau）」運動盛行運用鍛鐵、彩色玻璃、木材與陶瓷展現有機曲線，當時「塑膠」尚未普及為主要表現材料。"}, {"id": 68, "ans": 1, "stem": "1914 年德國設計聯盟會議時發生的論爭主題為", "options": ["個性化與規格化", "是否設立包浩斯學校", "反對以振興經濟作為主題", "反對政府干預設計業務"], "exp": "1914 年德國工藝（設計）聯盟（DWB）科隆大展會議上，慕特修斯（主張工業規格化／標準化）與凡德威爾德（主張藝術家個性化）展開著名的「個性化與規格化」大論戰。"}, {"id": 69, "ans": 3, "stem": "7-ELEVEN 連鎖店，其招牌的標準色有", "options": ["藍、白、紅", "綠、白、紅", "綠、紅、橙", "黃、紫、紅"], "exp": "7-ELEVEN 便利商店企業識別招牌最經典的三條橫帶標準色為「綠、紅、橙」（由上至下為橙、綠、紅或綠、紅、橙三色組合）。"}, {"id": 70, "ans": 2, "stem": "美國克萊斯勒大樓和帝國大廈受到什麼設計運動的影響", "options": ["新藝術運動", "裝飾藝術", "包浩斯", "普普藝術"], "exp": "1930 年代紐約地標克萊斯勒大樓與帝國大廈，以階梯狀幾何收分、金屬光澤與強烈垂直線條著稱，是「裝飾藝術（Art Deco）」運動的經典建築代表。"}, {"id": 71, "ans": 3, "stem": "慕夏的作品中採用大量花卉及仕女造型深受大眾的喜愛，它是（　）運動中最傑出的商業設計師。", "options": ["裝飾藝術", "包浩斯", "新藝術", "普普藝術"], "exp": "捷克藝術家阿爾豐斯‧慕夏（Alphonse Mucha）以繁複柔美的植物花卉藤蔓與優雅仕女海報聞名，是「新藝術（Art Nouveau）」運動最傑出的商業設計師。"}, {"id": 72, "ans": 4, "stem": "表現出變化、舒暢、優雅、柔軟、女性化之線條是", "options": ["斜直線", "包洛線", "鋸狀線", "曲線"], "exp": "「曲線」圓潤流暢無尖銳轉折，能表現出變化、舒暢、優雅、柔軟與女性化的視覺情感。"}, {"id": 73, "ans": 4, "stem": "平面設計構成的基本造形三要素是", "options": ["長、寬、高", "聲、色、形", "字、圖、框", "點、線、面"], "exp": "平面設計（二度空間）構成的最基本造形三要素即為「點、線、面」。"}, {"id": 74, "ans": 1, "stem": "下列哪一個現代藝術運動與漫畫有關", "options": ["普普藝術", "歐普藝術", "新造形主義", "表現主義"], "exp": "1950～60 年代興起的「普普藝術（Pop Art）」大量取材自大眾流行文化、廣告、商品與連環「漫畫」（如李奇登斯坦的網點漫畫畫作）。"}, {"id": 75, "ans": 2, "stem": "包浩斯歷經了三個時期：A.威瑪；B.狄索；C.柏林，請排列出正確順序", "options": ["BCA", "ABC", "BAC", "CAB"], "exp": "德國包浩斯（Bauhaus）建校歷程依序歷經三個城市時期：A. 威瑪時期（1919-1925）→ B. 狄索時期（1925-1932）→ C. 柏林時期（1932-1933），順序為「ABC」。"}, {"id": 76, "ans": 3, "stem": "包浩斯歷經了三位校長：A.密斯凡德洛；B.梅耶；C.葛羅佩斯，請排列出正確順序", "options": ["ABC", "CAB", "CBA", "BCA"], "exp": "包浩斯歷任三位校長依序為：C. 葛羅佩斯（創校校長）→ B. 梅耶（第二任）→ A. 密斯凡德洛（第三任），正確順序為「CBA」。"}, {"id": 77, "ans": 2, "stem": "1851 年第一次世界博覽會主建築水晶宮的設計者為", "options": ["魯斯金", "佩斯頓", "索涅特", "莫里斯"], "exp": "1851 年倫敦第一屆世界博覽會主展館「水晶宮（Crystal Palace）」，是由英國溫室園藝師兼建築師約瑟夫‧「佩斯頓（Joseph Paxton）」以鑄鐵與玻璃預鑄設計建成。"}, {"id": 78, "ans": 3, "stem": "二十世紀初新造形主義運動者，以垂直、水平構成做為主要的創作表現樣式，此種形式的創作表現世人稱之為", "options": ["印象派", "純粹主義", "風格派", "構成主義"], "exp": "荷蘭「風格派（De Stijl）」（又稱新造形主義，代表人物蒙德里安）主張純粹抽象，以「垂直、水平線構成」搭配紅黃藍三原色及黑白灰為主要創作樣式。"}, {"id": 79, "ans": 3, "stem": "西元十七世紀法國凡爾賽宮的建築外觀，室內裝飾成家具設計的風格是典型（　）的表現。", "options": ["新藝術風格", "羅馬風格", "巴洛克風格", "洛可可風格"], "exp": "十七世紀法國路易十四時期興建的凡爾賽宮，氣勢宏偉、雕飾繁複華麗且強調戲劇光影與對稱軸線，是典型「巴洛克風格」的建築與裝飾代表。"}, {"id": 80, "ans": 1, "stem": "1851 年第一次世界博覽會於何處舉行？", "options": ["倫敦", "巴黎", "紐約", "柏林"], "exp": "1851 年人類史上第一次世界博覽會（萬國工業博覽會）於英國「倫敦」海德公園的水晶宮舉行。"}, {"id": 81, "ans": 2, "stem": "構成主義是一項包括設計、建築、都市計畫、藝術創作等之新造形運動，其於 1919 年始於", "options": ["英國倫敦", "蘇俄莫斯科", "法國巴黎", "德國柏林"], "exp": "「構成主義（Constructivism）」於 1919 年前後發源於「蘇俄莫斯科」，主張將幾何抽象藝術結合工業技術服務社會大眾。"}, {"id": 82, "ans": 4, "stem": "下列何者是超現實主義畫派中著名的畫家，同時也是「形而上繪畫」的創立者？", "options": ["恩斯特", "馬格利特", "達利", "基里訶"], "exp": "義大利畫家喬治‧德‧「基里訶（Giorgio de Chirico）」創立了充滿神秘靜謐廣場與奇異長影的「形而上繪畫」，深刻啟發了超現實主義。"}, {"id": 83, "ans": 4, "stem": "線條的種類與形狀的性質甚為複雜，下列何者敘述不正確？", "options": ["自由曲線富有動態效果", "拋物線、弧線屬於開放曲線", "虛線可看成是線的點化", "直線較幾何曲線更具情感作用"], "exp": "直線給人理性、剛硬、客觀的感覺，而「曲線」才較具柔和與情感作用，故選項 (4)「直線較幾何曲線更具情感作用」敘述不正確。"}, {"id": 84, "ans": 3, "stem": "下列有關線的特性敘述何者正確？", "options": ["幾何學上定義的線具有長度、寬度和厚度", "所有線條中最為安定和靜止的線條是垂直線", "斜線較具有飛躍和活潑的個性", "折線較具有柔軟的動感"], "exp": "幾何線僅具長度無寬度厚度；最安定靜止的是水平線；折線剛硬尖銳；只有選項 (3)「斜線較具有飛躍和活潑的個性」敘述正確。"}, {"id": 85, "ans": 3, "stem": "「動勢」存在於造形本身，若以點、線、面的基本造形來說明動勢，下列何者正確？", "options": ["水平線與曲線有動勢", "規則形比不規則形有動勢", "斜線比直線有動勢", "圓形比橢圓形有動勢"], "exp": "水平線安靜穩定、規則形與圓形較靜態；「斜線」因傾斜角度打破重力平衡，比垂直或水平直線更具方向張力與「動勢」。"}, {"id": 86, "ans": 3, "stem": "下列哪一個畫派將色光的本質及人對色彩的知覺現象，具體運用在繪畫上", "options": ["表現派", "立體派", "印象派", "風格派"], "exp": "19 世紀末「印象派」畫家受色彩光學理論影響，走出畫室描繪自然陽光下色彩的瞬息萬變，將色光本質與視覺混色現象具體運用在繪畫上。"}, {"id": 87, "ans": 4, "stem": "德國設計聯盟簡稱為", "options": ["MBD", "DIA", "AEG", "DWB"], "exp": "德國工藝／設計聯盟（Deutscher Werkbund）的德文縮寫簡稱為「DWB」。"}, {"id": 88, "ans": 4, "stem": "法國巴黎地鐵大都會站，其入口所採用的設計藝術風格是", "options": ["裝飾藝術", "美術工藝運動", "普普藝術", "新藝術"], "exp": "法國建築師吉馬德（Hector Guimard）設計的巴黎地鐵站入口，以鑄鐵打造宛如植物莖葉般蜿蜒的曲線造型，是「新藝術（Art Nouveau）」風格的經典代表。"}, {"id": 89, "ans": 1, "stem": "在美國創立的新包浩斯成立於", "options": ["芝加哥", "紐約", "舊金山", "華盛頓"], "exp": "包浩斯遭納粹關閉後，莫霍里‧納吉於 1937 年在美國「芝加哥」創立「新包浩斯（New Bauhaus）」，將包浩斯教育理念傳入美國。"}, {"id": 90, "ans": 3, "stem": "「形隨機能而生」是（　）所提出的銘言。", "options": ["密斯凡德洛", "魯斯", "蘇利文", "萊特"], "exp": "「形隨機能而生（Form Follows Function）」是由美國芝加哥學派建築大師路易斯‧「蘇利文（Louis Sullivan）」所提出的現代設計核心銘言。"}, {"id": 91, "ans": 1, "stem": "下列有關平面上點構成之空間感敘述，何者較不正確？", "options": ["以等量相似的點做等距相鄰，由左下朝右上重覆排列", "利用點的重疊與點的放大縮小，可產生空間感", "點的曲面化，可產生空間感", "點描派畫家秀拉利用不同明暗的彩色點與各點間的疏密產生空間感"], "exp": "等量相似的點做等距相鄰重複排列，只會形成均勻的平面線性節奏，無法像重疊、大小漸變或疏密變化那樣產生立體景深空間感，故選項 (1) 較不正確。"}, {"id": 92, "ans": 2, "stem": "下列有關造形元素「點」的描述，何者正確？", "options": ["在造形上，點不可能讓人有面之感覺", "在造形上，點有大小也有位置", "在造形上，點無法造成線的效果", "在造形上，點只能是圓形"], "exp": "幾何學上的點只有位置沒有大小，但在「視覺造形上，點有大小也有位置」，且點密集排列可形成線或面，形狀也不限於圓形。"}, {"id": 93, "ans": 4, "stem": "下列有關造形元素「點」的描述，何者正確？", "options": ["點的定向移動形成面", "大、小點並列時，小點會有膨脹與前進的感覺", "點的面化過程中無法表現出立體感", "點的平面構成時，其形狀不受限制"], "exp": "點的定向移動形成線（非面）；大小點並列時「大點」有膨脹前進感；點的面化可透過疏密明暗表現立體感；唯有選項 (4)「點的平面構成時，其形狀不受限制」正確。"}, {"id": 94, "ans": 2, "stem": "POP Art 是指", "options": ["歐普藝術", "普普藝術", "裝置藝術", "DADA藝術"], "exp": "「POP Art」即為「普普藝術（流行藝術，Popular Art）」（歐普藝術則是 Op Art）。"}, {"id": 95, "ans": 1, "stem": "對於近代設計思潮與其代表人物之配對，何者不正確？", "options": ["新藝術運動／羅威", "德國工藝聯盟／慕特修斯", "美國建築芝加哥派／萊特", "風格派／蒙德里安"], "exp": "雷蒙‧羅威（Raymond Loewy）是美國 1930 年代「流線型設計」與現代工業設計之父，並非新藝術運動代表人物，故選項 (1) 配對不正確。"}, {"id": 96, "ans": 1, "stem": "新藝術運動在法國的形態特色為", "options": ["彎曲", "直線", "彎曲加直線", "幾何形"], "exp": "法國新藝術運動深受植物藤蔓與花朵有機形態啟發，其最具代表性的形態特色是柔美流暢的「彎曲」曲線（俗稱鞭打曲線）。"}, {"id": 97, "ans": 3, "stem": "下列設計運動或流派：A.包浩斯；B.裝飾藝術；C.新藝術；D.美術工藝運動；E.德國工藝聯盟，請依興起年代之先後，排列出正確順序", "options": ["DBCEA", "DABEC", "DCEAB", "DCBAE"], "exp": "各設計運動興起年代依序為：D. 美術工藝運動（1860s）→ C. 新藝術（1890s）→ E. 德國工藝聯盟（1907）→ A. 包浩斯（1919）→ B. 裝飾藝術（1920s-30s），順序為「DCEAB」。"}, {"id": 98, "ans": 2, "stem": "有現代海報之父之稱的設計師是", "options": ["羅特列克", "朱勒薛雷", "維克多吉馬德", "慕夏"], "exp": "法國彩色石版畫大師「朱勒‧薛雷（Jules Chéret）」革新彩色石版印刷技術並創作逾千張生動商業海報，被尊稱為「現代海報之父」。"}, {"id": 99, "ans": 4, "stem": "十九世紀石版印刷術大型化，新藝術畫家及設計師紛紛開始創作表現新的媒體─海報，其中以（　）最著名。", "options": ["米羅", "達利", "布雷克", "羅特列克"], "exp": "19 世紀末法國後印象派與新藝術時期畫家「羅特列克（Toulouse-Lautrec）」為巴黎紅磨坊創作的一系列石版印刷海報最具傳奇地位與藝術價值。"}, {"id": 100, "ans": 2, "stem": "廟裡的藻井具有何種視覺效果", "options": ["對比", "放射", "交叉", "特異"], "exp": "傳統廟宇屋頂中央層層疊架、向中心匯聚或向外擴張的「藻井」結構，具有強烈的「放射」狀視覺效果。"}, {"id": 101, "ans": 4, "stem": "在美的形式原理中，對稱不具有下列何項特性？", "options": ["上下", "旋轉", "放射", "不規則形"], "exp": "對稱包含上下／左右鏡射、旋轉對稱與放射對稱等規律秩序；「不規則形」缺乏幾何規律軸線，不屬於對稱特性。"}, {"id": 102, "ans": 4, "stem": "「萬綠叢中一點紅」及「鶴立雞群」為（　）的表現。", "options": ["比例", "調合", "平衡", "對比"], "exp": "「萬綠叢中一點紅」是色彩與面積的強烈「對比」，「鶴立雞群」則是高度與形態的「對比」表現。"}, {"id": 103, "ans": 4, "stem": "1917 年所建的台中火車站建築風格是典型的（　）風格。", "options": ["裝飾藝術", "新藝術", "巴洛克", "維多利亞"], "exp": "1917 年落成的第二代台中火車站（舊站）採紅磚搭配白色洗石子水平飾帶（辰野式建築），屬於後期文藝復興融合英國「維多利亞」風格（依本題庫標準答案）。"}, {"id": 104, "ans": 1, "stem": "在各個不同的要素中，有意強調其差別性，造成強烈或深刻的印象，稱之為", "options": ["對比", "平衡", "和諧", "漸變"], "exp": "將大小、明暗、冷暖、剛柔等差異顯著的元素並置，刻意凸顯其差別以製造強烈視覺張力與深刻印象，稱為「對比」。"}, {"id": 105, "ans": 1, "stem": "什麼圖形具有多方面對稱和強烈的焦點，且焦點通常位於圖形的中央？", "options": ["發射", "密集", "反覆", "漸變"], "exp": "「發射（放射）」構成具有多方向對稱性，所有骨格線或造形皆匯聚或發散於中央，能形成極強烈的中心視覺焦點。"}, {"id": 106, "ans": 4, "stem": "各種視覺效果的基本構成中，「二方連續」和「四方連續」的構成法則是將造型以何種排列表現", "options": ["重疊", "移位", "錯視", "反覆"], "exp": "「二方連續（條狀延伸）」與「四方連續（面狀延伸）」都是將單一單位形依特定規律不斷重複排列，屬於「反覆」構成法則。"}, {"id": 107, "ans": 3, "stem": "「黃金分割比例」是指矩形的長寬比為", "options": ["1：2.141", "1：3.318", "1：1.618", "1：1.666"], "exp": "古希臘以來最負盛名的「黃金分割比例」矩形長寬比約為「1：1.618」（即 (1+√5)/2）。"}, {"id": 108, "ans": 1, "stem": "當形狀呈現漸漸變大或漸漸變小，或是色澤逐漸變濃或淡化，這是", "options": ["漸變的美", "反覆的美", "對稱的美", "統一的美"], "exp": "形狀大小或色彩濃淡依循固定秩序逐漸改變、過渡，呈現和諧節奏感，即為「漸變的美」。"}, {"id": 109, "ans": 4, "stem": "貝殼、中國的寶塔、蜘蛛網等，三者共同的一個造形特徵是", "options": ["對比", "對稱", "均衡", "漸層"], "exp": "自然界的貝殼螺紋、中國逐層縮小的寶塔以及由內向外擴大層疊的蜘蛛網，共同的造形特徵皆為「漸層」。"}, {"id": 110, "ans": 2, "stem": "視覺上有「整齊、嚴謹、規矩、保守」的感覺，請問這是哪一種美的形式原理？", "options": ["對比", "統一", "漸層", "漸變"], "exp": "「統一」原理透過共通元素使整體畫面協調一致，在視覺心理上容易產生「整齊、嚴謹、規矩、保守」的秩序感。"}, {"id": 111, "ans": 1, "stem": "單位形是構成中最基本的造形元素，下列有關單位形的敘述，何者不正確？", "options": ["單位形以上下和左右延伸排列的稱為二方連續", "單位形時常表現在地磚、壁紙和包裝紙的設計", "佛教萬字符號，可視為四個旋轉九十度的單位形", "國旗中的白色光芒，可視為放射狀的單位形表現"], "exp": "單位形同時向「上下和左右」四個方向延伸排列稱為「四方連續」（僅向左右或上下單一軸線延伸才是二方連續），故選項 (1) 不正確。"}, {"id": 112, "ans": 4, "stem": "單位形的構成欲呈現動勢效果，下列何種方法不適切？", "options": ["一群單位形以集中擴散方式改變單位形的距離", "一群單位形由左下往右上呈線性排列", "單位形等距水平垂直排列後，局部改變單位形的位置、方向", "一群單位形以等間距做水平或垂直排列"], "exp": "「一群單位形以等間距做水平或垂直排列」會呈現最平穩、安靜、靜止的秩序感，最不適切用來表現動勢效果。"}, {"id": 113, "ans": 4, "stem": "台北市立美術館旁的台北故事館建築風格是典型的（　）風格。", "options": ["裝飾藝術", "新藝術", "巴洛克", "英國都鐸式"], "exp": "位於台北市立美術館旁的「台北故事館（原圓山別莊）」外觀以白色牆面搭配深色木條支架與尖斜屋頂，是台灣極具代表性的「英國都鐸式」建築。"}, {"id": 114, "ans": 3, "stem": "台北自來水博物館建築呈現（　）風格。", "options": ["浪漫主義", "新藝術", "新古典主義", "矯飾主義"], "exp": "台北自來水博物館（原台北水道唧筒室）擁有弧形立面、希臘愛奧尼克式列柱與三角形山牆，呈現典雅莊重的「新古典主義」建築風格。"}, {"id": 115, "ans": 2, "stem": "美的形式原理中有關對稱的敘述，下列何者不正確？", "options": ["太極圖形是對稱的形式", "著名的魯賓杯是旋轉對稱的形式", "二方連續的造形是對稱的形式", "放射狀圖形可以同時具有點對稱與線對稱的特性"], "exp": "魯賓杯（雙面人臉與花瓶反轉圖）左右兩側完全鏡像一致，屬於「線對稱（左右對稱）」形式，而非旋轉對稱，故選項 (2) 不正確。"}, {"id": 116, "ans": 1, "stem": "下列何者屬於線對稱形式？", "options": ["商朝青銅器饕餮紋樣", "中國陰陽符號", "澳洲雪梨奧運標誌", "美國國徽"], "exp": "「商朝青銅器饕餮紋樣」以鼻樑為中軸線左右完全鏡像對應，是最經典的「線對稱」形式（陰陽太極為旋轉對稱）。"}, {"id": 117, "ans": 2, "stem": "下列何者屬於旋轉對稱形式？", "options": ["%", "<span class=\"opt-img-box\" style=\"min-height:36px;padding:4px 10px;\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAwCAIAAADl8g+2AAAFX0lEQVR42u2YX0hTbxjHn6mbbs6Of5hmDWOKmGOkiSEz6Z83CiJBF7vYlUUXaYg4pcjpUqjsoovEGxlopKOgVYiICJEXgmFLGU1aLkScg0yduqlrczvndPH8OL/T5uaxDfrxw+fu/Hne83nf9/nzfQ+Ppmn42xYH/wE7gogVhNfr9fl8fxMiEAgIhcKsrKyj7fgrEE1NTQ8fPowQBLu7u21tbZ2dnYejoDmb3W6Pj48HgNzc3Ldv39I07ff7AYAgCJqmKYoaHBw8ceIEACQnJ29ubnIf+QAIr9drMpnm5ubw8sOHD2VlZUhfWVlpNpsRwmQyKZVKvH/58mWz2Yzvm81mk8lEUVRUEN++fQOAgoIC5g5FUc+fPz958iQA4MLweDwej4cr9ObNG7Y7Js7Pnz9jDIG2s7PT3t4uFApx9ikpKd3d3V6vN+i1P4QIBAJcINAWFxcBQCQSrays7PvCvhBBn6Bp+rfsoCiqvLxco9G4XC4uQS2VSgGAz+dzrFc/fvy4ceNGbW1tpOyYnp4WCAQAIJFI+vr6SJKMvBLs7Ii8El6v9/HjxykpKbhyNpst0nbYbLaamhrkKyoq0uv10UO8ePEiLy8Px1SpVHa7nVNgjo+PFxYWMqsVJQTa2bNnJycnD5cdfr+/sbER/RMSElpbW91uN3cIp9PZ0NAQF/dPzGm1WpIkD5eiLpertbUV44MgCBwrKyurv7+fXXn2hQgEAr29venp6QAgEAjEYjEACIXCjo6O3d1dThAkSer1+szMTFyAxsbGjY0Ns9l86dIlnFNpaenU1FQ4iHfv3ikUCnyzpqbGZrN9//69rq4OpyGVSg0GwwEQX79+LS4uxiGqq6utViv76evXr3Nzc7FEqtVqh8PBhlhYWLh69Sr6yuXy8fFxtu/MzMyFCxfwaXl5eVBs/gaxsbGRkZFRWFg4NjYWrpU8evQIMy05Ofn+/fsAIBaL7969m5iYCADp6ek9PT1+v39f91evXslkslOnTgWVr+Dt+Pz5c7ghGGOvMGMJCQkNDQ1Op/PAjvjly5fD9Y4I1tvby4YYGhr646GCIUwmU2gfCrLl5WW1Wo2d8191FBd38+bN1dXVyL5ut5tp9PtDrK+vp6amhnZkxjweT1dXl0gkAoBjx451d3djTOh0OuyoBEE8efJkb28v1JeiqIGBgePHj+fk5Hg8nrAQNpuN0SxXrlyxWCzspy9fvszJycFJX79+fWVlhZ0ddrtdpVIxFXZ0dJTtOzU1de7cOUb1OByOSNuBmgVVWnx8/K1bt9bX12dmZioqKnCI8+fPf/r0KVydmJycLCkpYSe5w+Fg9k4mkxmNRq4Vc2dnR6vVJiUloWAJV2r2rZjscsfn83HvxGLxgwcPwkVb2Ozw+Xy3b9/GOQkEAq1WG1p0I/SOra2t5uZm1H8AcO/evVAtcwDEyMhIfn5+bLuoQqF4//49Jwir1VpVVYVuZWVlBoMheojh4WG5XI5jXrt2bXFxMRLE9PQ0n88HgOzs7GfPnlEUFStl5ff7e3p60tLSACApKWl+fj4sBEmSSqXyzp0729vbXIQudwimDtXX11dVVR3cyrmrbavVilphaWmJu9oOVTfBZ9GgthTOXC6XRqM5c+YMfuP06dM6nc7j8XA6/oZ+4rCHH5Ik+/r6JBIJdk6UF+EKSWxOYD6fz2KxMAp9YmKiqKiIKYgWiwVjYnZ29uLFi3hfqVR+/PiRUUkWiyXasyjbFhYWcMaM6gkKTKPRKJPJMP7X1tZidioPspaWlqdPnzKqJzQ7UHp1dXUdalheND9TA4EAn88nCGJra+von1UsLKrtOPqj+7+E+AVbF6MH4yV93AAAAABJRU5ErkJggg==\" alt=\"選項 (2) 旋轉對稱雪花符號\" style=\"height:34px;width:auto;\" /><\/span>", "M", "H"], "exp": "選項 (2) 的六角雪花圖形繞中心點旋轉特定角度後仍與原圖完全重合，屬於「旋轉對稱」形式（M 與 H 為線對稱，% 為點對稱／斜向符號）。"}, {"id": 118, "ans": 1, "stem": "形容規律且反覆的模式是指", "options": ["律動", "對稱", "平衡", "漸變"], "exp": "「律動（節奏）」形容造形元素如同音樂拍子般，以有規律且反覆的方式排列所產生的視覺流動感。"}, {"id": 119, "ans": 3, "stem": "「平衡」為美的形式原理之一，以下圖為例，它應屬何種平衡？", "options": ["對稱平衡", "不平衡", "不對稱平衡", "對稱不平衡"], "blockImg": "p9_Q119_diagram", "exp": "觀察附圖：支點偏向右側，左側小圓距離支點遠、右側大圓距離支點近，兩邊形狀大小不同卻達成槓桿視覺平穩，屬於「不對稱平衡（均衡）」。"}, {"id": 120, "ans": 2, "stem": "任何物體的表面構成特徵稱之為", "options": ["效果", "肌理", "微粒", "造型"], "exp": "任何物體表面光滑、粗糙、細膩、凹凸等觸覺或視覺質感紋理特徵，在設計學中稱為「肌理（Texture）」。"}, {"id": 121, "ans": 4, "stem": "形象反轉，如從鏡子裡面看到的的影像現象，我們稱之為", "options": ["重複", "交錯", "近似", "鏡射"], "exp": "將造形沿著一條軸線左右或上下翻轉，如同照鏡子所見的相反影像現象，稱為「鏡射」。"}, {"id": 122, "ans": 2, "stem": "19 世紀開設第一家從排版、編輯、裝訂成書以至於設計、印刷都完全包辦的印刷廠的是", "options": ["康丁斯基", "威廉‧莫里斯", "保羅克利", "格羅佩斯"], "exp": "19 世紀英國美術工藝運動領袖「威廉‧莫里斯」創立了「凱姆史考特出版社（Kelmscott Press）」，從字體設計、排版、插圖到裝訂印刷皆親力親為。"}, {"id": 123, "ans": 3, "stem": "下列何者不是尖銳形狀在視知覺上所具有的特性", "options": ["攻擊的意義", "速度的感覺", "富有的樣子", "前進的象徵"], "exp": "尖銳形狀（如三角形尖角、箭頭）在視知覺上象徵攻擊性、速度感與前進方向；圓潤飽滿的形狀才常聯想到「富有的樣子」，故選項 (3) 為非。"}, {"id": 124, "ans": 3, "stem": "下列不是圓形在視知覺上所具有的特性", "options": ["圓融", "移動性", "速度感", "完整感"], "exp": "圓形具有圓融、完整感與滾動移動性；「速度感」則是斜線、流線形或尖銳銳角形態所具備的視覺特性。"}, {"id": 125, "ans": 2, "stem": "先民所遺留的碑文歷史真蹟是利用（　）製成字帖千古流芳。", "options": ["漂流沾法", "拓印法", "噴色法", "剪貼法"], "exp": "中國古代碑刻文字真蹟，係利用宣紙覆於石碑上以墨包拍打的「拓印法」複製成珍貴字帖流傳千古。"}, {"id": 126, "ans": 3, "stem": "適當運用「線」的組合，可以產生三次元空間感。下列方法，何者較不可能產生空間感？", "options": ["水平方向的多條直線，粗細漸變", "斜方向的多條曲折線，疏密漸變", "水平方向的多條直線，等距組合", "斜方向的多條曲折線，等距組合"], "exp": "「水平方向的多條直線，等距組合」因線寬、間距與方向完全均一無透視或漸變變化，僅呈現平坦的二度平面感，較不可能產生三次元空間感。"}, {"id": 127, "ans": 3, "stem": "下列何種印刷技法，較能應用於各種材質和形狀的被印製物？", "options": ["凸版", "凹版", "網版", "平版"], "exp": "「網版印刷（孔版印刷）」透過刮刀將油墨壓過網布孔洞，不受承印物軟硬或曲面限制，舉凡布料、玻璃、金屬、塑膠、陶瓷與紙張皆可印製，適用材質與形狀最廣。"}, {"id": 128, "ans": 1, "stem": "輪廓線條宜用", "options": ["柔和、簡潔明快線條為佳", "重疊厚重的線條", "裝飾華麗的線條", "不清晰的虛線"], "exp": "素描起稿描繪物體輪廓時，線條宜保持「柔和、簡潔明快」，避免一開始就反覆塗抹厚重死板的線條而影響後續修改與空間感。"}, {"id": 129, "ans": 3, "stem": "素描的主要構成元素是", "options": ["立體", "點", "線", "面"], "exp": "素描（Drawing）以單色工具描繪物體形體結構與明暗調子，其最主要且基礎的構成元素為「線」。"}, {"id": 130, "ans": 3, "stem": "物體直接受光或光線照射較多的部份是", "options": ["低明度", "中明度", "高明度", "深明度"], "exp": "物體直接面向光源、受光線照射較多的亮面區域，反射光線最強，呈現「高明度」。"}, {"id": 131, "ans": 1, "stem": "素描繪製過程中，水平與垂直輔助線的使用與下列何者無關？", "options": ["質感", "比例", "位置", "輪廓"], "exp": "素描打稿時繪製水平與垂直輔助線，主要用來校準物體的「比例、位置與輪廓」準確度，與表現表面「質感」無關。"}, {"id": 132, "ans": 3, "stem": "採用白色物體做為素描訓練的主要目的，下列敘述何者正確？", "options": ["白色物體的輪廓較其他顏色物體的輪廓明顯", "白色物體的造形簡單容易表現出透視的效果", "白色物體的單一色調易於用來研究明暗變化", "白色物體的質地純淨易養成良好的工作習慣"], "exp": "石膏像等白色物體去除了固有色相與彩度的干擾，其「單一色調最易於用來專注觀察與研究光影明暗變化」。"}, {"id": 133, "ans": 3, "stem": "在構圖中，下列何者容易呈現穩重、崇高、偉大、積極的特性", "options": ["十字形構圖", "垂直線構", "三角形構圖", "圓形構圖"], "exp": "「三角形構圖（金字塔形構圖）」下寬上窄、重心沉穩，最容易呈現「穩重、崇高、偉大、積極」的視覺氣勢。"}, {"id": 134, "ans": 2, "stem": "下列有關鉛筆技法的敘述，何者較不正確？", "options": ["鉛筆畫可用衛生紙、布、手磨擦畫面，做出均勻柔和的色調", "軟質橡皮擦在鉛筆畫中的作用，是用來擦拭錯誤，不可調整色調", "鉛筆畫的線條，可以採用自由奔放的亂線，造成活潑情趣", "扁芯鉛筆可透過運筆角度的變化，畫出寬細不同的線條"], "exp": "「軟質橡皮擦（軟橡皮）」不僅用來擦除錯誤，更是素描中極重要的「調色工具」，可透過捏塑輕點來提亮反光、減淡灰階並調整色調層次，故選項 (2) 錯誤。"}, {"id": 135, "ans": 3, "stem": "根據描繪的經驗，有關風景畫的構圖方式，下列何者較不正確？", "options": ["地平線若在畫面較低處，可看到高遠的天空視野", "地平線若在畫面正中央，較容易流於呆板", "對稱式構圖與非對稱式構圖相較，前者較容易有生動活潑的效果", "河流或道路，常以 S 形出現，以引導視線"], "exp": "對稱式構圖呈現莊重靜態；「非對稱式構圖」透過變化與均衡，才更容易產生生動活潑的效果，故選項 (3) 敘述不正確。"}, {"id": 136, "ans": 2, "stem": "下列有關單色鉛筆素描的敘述，何者不正確？", "options": ["是一種初學者常用的繪畫方式", "是一種研究補色較好的繪畫方式", "是一種較不受時間空間限制的繪畫方式", "是一種可以解決基本繪畫問題的繪畫方式"], "exp": "單色鉛筆素描僅有黑、白、灰明度變化，並無色彩（色相），因此無法用來「研究補色」，故選項 (2) 不正確。"}, {"id": 137, "ans": 4, "stem": "下列有關描繪的選紙，何者較不正確？", "options": ["用鉛筆摩擦拓印，採用的紙張不宜太厚，拓印肌理才明顯", "炭筆畫的用紙，通常選用紙紋清晰而表面較粗糙的紙，炭粉才易附著", "鋼筆畫的用紙，通常選用表面較光滑的紙，墨水線條才流利", "粉彩畫的用紙，不宜採用有色調的紙張，色彩效果才鮮明"], "exp": "粉彩具不透明覆蓋力，實務上「非常適合採用有色調（如灰色、米色、深色）的粉彩紙」來襯托亮部色彩與統一畫面色調，故選項 (4) 不正確。"}, {"id": 138, "ans": 4, "stem": "炭筆素描技法多樣，下列何者較不適用於炭筆調子的處理？", "options": ["壓抹技法：處理炭色明暗調子", "沾擦技法：修飾或者提亮調子", "添加技法：分層描繪輕重調子", "渲染技法：大面暈染不同調子"], "exp": "「渲染技法」是水彩、水墨等水性顏料利用水分流動暈染的技法，不適用於乾性粉質的炭筆素描調子處理。"}, {"id": 139, "ans": 3, "stem": "描繪物像時，為了突顯主題強度，下列處理方式何者不正確？", "options": ["加強主題部份描繪", "加強主題部份明暗對比", "加強非主題部份明暗對比", "簡化非主題部份描繪"], "exp": "為了突顯畫面主角，應加強主題刻畫與明暗對比，並「減弱或簡化」非主題背景；若「加強非主題部份明暗對比」反而會喧賓奪主，故選項 (3) 不正確。"}, {"id": 140, "ans": 2, "stem": "下列有關質感表現的敘述，何者較不正確？", "options": ["描繪粗糙表面質感，應適度保留鉛筆筆觸，避免擦抹太多", "描繪金屬器皿質感，要專注在體材本身，而非周圍環境物體反映其上的光影效果", "描繪玻璃、透明壓克力等透明質感，要注意透視背後重疊景物的曲折變形", "描繪衣服、布料等柔軟質感，應以漸層色調描繪出輕柔的感覺，避免銳利的筆觸"], "exp": "金屬器皿表面具高度鏡面反射特性，描繪金屬質感最關鍵的正是精準捕捉「周圍環境物體反映其上的光影倒影與強烈明暗對比」，故選項 (2) 不正確。"}, {"id": 141, "ans": 1, "stem": "下列有關鉛筆畫的質感處理要點，何種敘述不正確？", "options": ["描繪金屬物品時，明暗對比宜小，各色調的區塊間界線不要太明顯，用筆必須有力清楚", "描繪表面柔軟的物體時，色調層次要多，可適當使用擦抹的方法，求取柔和變化", "描繪一般物體時，硬質、中間硬度、軟質三類鉛筆可以反覆靈活使用", "描繪表面粗糙的物體時，可適當保留鉛筆筆觸所畫出的粗糙效果，避免擦抹過度"], "exp": "描繪光滑金屬物品時，其明暗對比應「強烈（大）」，高光與暗部區塊界線分明清晰，才能展現金屬冷冽反光質感，故選項 (1)「明暗對比宜小、界線不要太明顯」不正確。"}, {"id": 142, "ans": 2, "stem": "下列有關繪畫空間感之敘述何者正確？", "options": ["在視覺經驗中，物體的底部通常低於眼睛高度，愈遠之物體則底部愈低", "輪廓邊緣完整者感覺在前，不完整者感覺在後", "形狀清晰者感覺往後退，模糊者則有前進之感", "在透視法則中，等大之人或物，在畫面上形狀大者感覺較後，形狀小者感覺較前"], "exp": "視覺遮蔽原理中，前方的物體會遮住後方物體，因此「輪廓邊緣完整者感覺在前，不完整（被遮擋）者感覺在後」；其餘選項皆與透視法則相反。"}, {"id": 143, "ans": 3, "stem": "以炭筆描繪戶外風景時，手執量棒測量對象物，正確的姿勢是", "options": ["用量棒放置在風景對象物上，找出量棒上正確比例標示點", "如果對象物在三公尺以內，可因測量的需要打直或彎曲手臂，以便找出正確的標示點", "在同一定點上，手臂打直用大拇指在量棒上下移動，找出對象物正確比例標示點", "在量測景深距離時，因為畫面對象物空間位置不一，宜因景深距離來調整手臂測量位置"], "exp": "戶外寫生以量棒（或鉛筆）測量景物比例時，為了保持一致的視距基準，必須「在同一定點上，將手臂完全打直並以大拇指在量棒上下滑動」標示比例點。"}, {"id": 144, "ans": 3, "stem": "有關素描與繪畫發展的簡史，下列對畫家風格的敘述何者不正確？", "options": ["文藝復興時期畫家：米開朗基羅所畫人物具有悲壯之美；達文西所畫人物則具有睿智的特質", "巴洛克時期畫家：林布蘭的作品強調光影明暗的強烈對比；魯本斯則強調絢麗色彩與宏偉構圖", "浪漫主義畫家：德拉克洛瓦重視素描甚於色彩；新古典主義畫家：安格爾則重視色彩甚於素描", "新印象主義畫家：秀拉的素描作品利用紙張的肌理，表現出自然光線中閃爍、顫動的效果；後印象主義畫家：梵谷的素描作品則表現出素描的線性特質"], "exp": "新古典主義大師「安格爾」重視嚴謹的『素描與線條』甚於色彩，而浪漫主義大師「德拉克洛瓦」重視熱情的『色彩與筆觸』甚於素描；選項 (3) 將兩人立場完全顛倒，故不正確。"}, {"id": 145, "ans": 3, "stem": "菊全開尺寸為", "options": ["31”×43”", "26”×37”", "25”×35”", "25”×38”"], "exp": "台灣印刷業常用紙張規格中，「菊全開」標準尺寸為「25\" × 35\"」（英吋，約 635 × 889 mm）。"}, {"id": 146, "ans": 1, "stem": "四六版全開之尺寸為", "options": ["31”×43”", "26”×37”", "25”×35”", "25”×38”"], "exp": "台灣印刷業常用「四六版全開」標準尺寸為「31\" × 43\"」（英吋，約 787 × 1092 mm）。"}, {"id": 147, "ans": 4, "stem": "下列紙張尺寸的大小排序何者正確？", "options": ["四六版全開＞菊全開＞B0＞A0", "菊全開＞四六版全開＞A0＞B0", "A0＞B0＞菊全開＞四六版全開", "B0＞A0＞四六版全開＞菊全開"], "exp": "紙張全開尺寸由大到小比較：B0（1030×1456mm）＞ A0（841×1189mm）＞ 四六版全開（787×1092mm）＞ 菊全開（635×889mm），故選項 (4) 正確。"}, {"id": 148, "ans": 3, "stem": "水墨互不相容是何種印刷法的原理？", "options": ["凸版", "凹版", "平版", "網版"], "exp": "「平版印刷（石版／膠印）」利用印紋部分親油拒水、非印紋部分親水拒油的「水墨（油水）互不相容」化學原理進行印刷。"}, {"id": 149, "ans": 1, "stem": "十五世紀的朗奇洛提於《繪畫論集》書中，所指的「繪畫四要素」為", "options": ["描繪、色彩、構圖及創意", "理念、材質、技法及速度", "形、色、材質及速度", "理念、構圖、煤材及技法"], "exp": "15 世紀義大利學者朗奇洛提（Lancilotti）在《繪畫論集》中提出著名的繪畫四要素為：「描繪、色彩、構圖及創意」。"}, {"id": 150, "ans": 3, "stem": "祝卡洛於《雕刻家、畫家和建築家的理念》書中，所指的「內在設計」是", "options": ["技法", "構圖", "理念", "媒材"], "exp": "16 世紀義大利矯飾主義畫家兼理論家祝卡洛（Federico Zuccaro）將設計分為外在設計（造形技法）與「內在設計（Disegno Interno）」，後者即指藝術家心中的「理念（構想）」。"}, {"id": 151, "ans": 4, "stem": "下列何種網目為目前一般報紙印刷用", "options": ["水晶網點", "200 網目", "175 網目", "100 網目"], "exp": "報紙採用吸墨性強、表面較粗糙的新聞紙高速輪轉印刷，為避免網點擴大糊成一團，通常採用較粗的「100 網目（約 85～100 lpi）」。"}, {"id": 152, "ans": 3, "stem": "取材自日常生活與周遭環境的繪畫，畫裡出現的是農民、市民、貴族等各階層的人，畫面內容是事實的呈現，而不再是理想化的人生，是屬於哪一種繪畫風格？", "options": ["抽象畫", "山水畫", "風俗畫", "印象畫"], "exp": "以寫實態度描繪市井小民、農民、市民日常生活與周遭人情風貌的繪畫類型稱為「風俗畫」。"}, {"id": 153, "ans": 1, "stem": "採用現代生活的主題，將生活中平凡的東西、平常的事情變成藝術表現主題，藉由創作對這些平凡事物的價值重新估計、重新定義，是屬於哪一種藝術風格？", "options": ["普普藝術", "歐普藝術", "立體主義", "表現主義"], "exp": "「普普藝術（Pop Art）」將湯罐頭、可樂瓶、漫畫與流行明星等現代大眾平凡事物帶入藝術殿堂，重新審視並定義其藝術價值。"}, {"id": 154, "ans": 2, "stem": "以形、色所產生的律動，進而產生錯覺或幻覺等新的繪畫表現，是屬於哪一種藝術風格？", "options": ["普普藝術", "歐普藝術", "立體主義", "表現主義"], "exp": "「歐普藝術（Op Art，光效應藝術）」透過精密排列的幾何形狀與色彩對比律動，刺激視網膜產生閃爍、起伏或移動的「視覺錯覺（幻覺）」。"}, {"id": 155, "ans": 1, "stem": "素描是繪畫的基礎，藉由哪三種基本技法，可在二度空間的紙張上，表現三度空間的深度？", "options": ["線條、筆觸、明度", "形狀、色彩、質感", "構圖、煤材、色彩", "材質、空間、線條"], "exp": "素描透過「線條、筆觸、明度」三種基本技法，在平面的二度空間紙張上塑造出立體量感與三度空間深度。"}, {"id": 156, "ans": 4, "stem": "鉛筆素描中線條的表現如：輕重、粗細、長短等，能呈現三度空間深度關係，通常表現遠方物體的是", "options": ["短促的", "粗黑的", "綿長的", "輕淡的"], "exp": "依據空氣透視法（大氣透視）原理，遠方物體受空氣介質影響對比減弱、輪廓模糊，在鉛筆素描中通常以「輕淡的」線條表現。"}, {"id": 157, "ans": 1, "stem": "畫有格線的透明板子，可定出適當的畫面構圖位置的繪畫工具為", "options": ["取景框", "製圖板", "格網", "透明板"], "exp": "「取景框」是畫有十字或九宮格線的透明板或方框工具，寫生時用來框選視角範圍並輔助定位構圖比例。"}, {"id": 158, "ans": 1, "stem": "印刷術中，何種製版法是最早被利用的", "options": ["凸版", "凹版", "平版", "P.S 版"], "exp": "中國古代雕版印刷與活字印刷皆屬「凸版印刷」，是人類印刷史上最早被發明並廣泛利用的製版法。"}, {"id": 159, "ans": 4, "stem": "素描有助於我們培養觀察力，繪製對象物時為能表現寫實的空間，正確的比例關係十分重要，量測物體時應注意之事項，下列何者不正確", "options": ["可單閉一隻眼來觀察", "和靜物保持一些距離", "避免身體前後晃動", "手臂保持彎曲"], "exp": "素描目測比例時必須「將手臂打直」以固定眼睛到量具的距離；若「手臂保持彎曲」會導致每次測量距離不一致而比例失準，故選項 (4) 不正確。"}, {"id": 160, "ans": 4, "stem": "一般來說，從觀者的位置觀看畫面的視點，可能不包括下列哪一項？", "options": ["平視", "俯視", "仰視", "錯視"], "exp": "描繪畫面時觀者眼睛相對物體的高度視點分為平視、俯視（鳥瞰）與仰視（蟲視）；「錯視」屬於視覺心理錯覺現象，並非視點位置。"}, {"id": 161, "ans": 2, "stem": "由齊柏林導演所拍攝的紀錄片《看見台灣》，我們在電影中所見到的景象是屬於（　）的角度。", "options": ["平視", "俯視", "仰視", "多視點"], "exp": "齊柏林導演的《看見台灣》全片採直升機高空空拍視角由上往下俯瞰台灣大地，屬於「俯視（鳥瞰）」角度。"}, {"id": 162, "ans": 1, "stem": "影響立體主義的形成，有「現代繪畫之父」之稱的是哪一位藝術家？", "options": ["塞尚", "畢卡索", "布拉克", "雷傑"], "exp": "後印象派大師保羅‧「塞尚（Paul Cézanne）」主張以圓柱體、球體與圓錐體分析自然結構，直接啟發畢卡索與布拉克開創立體主義，被尊稱為「現代繪畫之父」。"}, {"id": 163, "ans": 4, "stem": "畫家走出畫室以描繪戶外風景，強調光影與色彩的是下列哪一個藝術流派？", "options": ["自然主義", "立體主義", "古典主義", "印象主義"], "exp": "「印象主義（印象派）」畫家打破室內畫室傳統，直接到戶外寫生捕捉陽光瞬間的光影與豐富色彩變化。"}, {"id": 164, "ans": 3, "stem": "在繪畫裡，藝術家運用光和影的關係，給予人不同的心理感受，善於描繪燭光營造神秘氣氛的是", "options": ["維梅爾", "秀拉", "拉突爾", "林布蘭"], "exp": "17 世紀法國巴洛克畫家喬治‧德‧「拉突爾（Georges de La Tour）」最擅長以單一「燭光」作為光源，在深沉暗影中營造靜謐神秘的宗教與人文氣氛。"}, {"id": 165, "ans": 2, "stem": "粗直線具有何種感覺？", "options": ["活潑、明朗", "力強、鈍重", "不安定、焦慮", "神經質、尖銳"], "exp": "細直線顯得銳利纖細，而「粗直線」因視覺份量厚重，給人「力強、鈍重、穩固」的心理感受。"}, {"id": 166, "ans": 4, "stem": "下列有關素描與繪畫的材料，何者敘述不正確？", "options": ["一般軟質鉛筆的分類記號為 B，號數愈大筆筆芯愈軟", "使用硬質橡皮擦應避免用力過猛，以免紙張損傷", "水溶性彩色鉛筆可以形成如水彩般渲染的效果", "作品完成後可以使用完稿用噴膠保護畫面，使鉛筆粉或炭粉不易脫落，延長保存時間"], "exp": "完稿用噴膠（設計完稿噴膠／完稿膠）是用來『黏貼』紙張完稿的黏著劑，保護鉛筆或炭筆素描畫面應使用專用的「定著液（素描保護漆）」，故選項 (4) 不正確。"}, {"id": 167, "ans": 4, "stem": "何者不是綠色設計考量的範圍？", "options": ["產品耐用化", "產品回收化", "產品材料可分解", "產品材料多樣化"], "exp": "綠色設計強調產品耐用化、可回收、可拆解、材料單一化與可自然分解；「產品材料多樣化（混雜多種材質）」反而不利於分類回收再利用，故非綠色設計考量。"}, {"id": 168, "ans": 2, "stem": "電線桿下方的黑黃相間斜線是利用了下列何種原理", "options": ["視覺上的錯覺", "視覺上的注目性", "生理上的安定感", "心理上的喜好感"], "exp": "黑黃相間斜線具有極高的明度對比與警示意義，塗裝於電線桿下方係利用「視覺上的注目性（高明視度）」以提醒用路人注意安全。"}, {"id": 169, "ans": 2, "stem": "色光的三原色係指", "options": ["紅、黃、綠", "紅、綠、藍", "紅、黃、紫", "黃、青、紫"], "exp": "色光（加法混色）的三原色為「紅（R）、綠（G）、藍（B）」。"}, {"id": 170, "ans": 4, "stem": "色料的三原色係指", "options": ["紅、黃、綠", "紅、橙、藍", "藍、綠、紫", "洋紅、黃、青"], "exp": "色料（印刷減法混色）的三原色為「青（C）、洋紅（M）、黃（Y）」。"}, {"id": 171, "ans": 4, "stem": "色彩的飽和程度或純度稱為", "options": ["明度", "色相", "色環", "彩度"], "exp": "色彩三屬性中，表示色彩鮮豔、飽和程度或純粹度高低的指標稱為「彩度（Chroma／Saturation）」。"}, {"id": 172, "ans": 2, "stem": "色彩明暗的程度稱為", "options": ["色相", "明度", "彩度", "色調"], "exp": "表示色彩明亮或暗沉程度的屬性稱為「明度（Value／Brightness）」。"}, {"id": 173, "ans": 2, "stem": "按色彩的三屬性作有系統的排列形成三度空間的結構稱為", "options": ["色環", "色立體", "色相", "三原色"], "exp": "將色相、明度、彩度三屬性做系統性三維空間排列（通常垂直軸為明度、圓周為色相、半徑為彩度）所構成的立體模型稱為「色立體」。"}, {"id": 174, "ans": 1, "stem": "英文中的 Hue 是指", "options": ["色相", "明度", "彩度", "色調"], "exp": "英文「Hue」代表色彩的相貌名稱（如紅、黃、綠），中文稱為「色相」。"}, {"id": 175, "ans": 3, "stem": "英文中的 Chroma 是指", "options": ["色相", "明度", "彩度", "色相環"], "exp": "英文「Chroma」代表色彩的飽和鮮豔程度，中文稱為「彩度」。"}, {"id": 176, "ans": 2, "stem": "英文中的 Value 是指", "options": ["彩度", "明度", "色相", "色相環"], "exp": "英文「Value」代表色彩的明暗深淺程度，中文稱為「明度」。"}, {"id": 177, "ans": 3, "stem": "色相的環狀配列叫", "options": ["色調", "色立體", "色相環", "光譜"], "exp": "將各種色相依光譜順序頭尾相連排列成圓環狀的圖表稱為「色相環」。"}, {"id": 178, "ans": 1, "stem": "下列純色何者明度最高", "options": ["黃色", "橙色", "紅色", "藍色"], "exp": "在色相環所有純色之中，反射光線比例最高、視覺上最明亮的純色是「黃色」。"}, {"id": 179, "ans": 4, "stem": "下列純色何者明度最低", "options": ["黃色", "橙色", "紅色", "藍色"], "exp": "在四個選項（黃、橙、紅、藍）純色中，明度由高至低依序為黃＞橙＞紅＞藍，故明度最低為「藍色」（全色相中則以藍紫色最低）。"}, {"id": 180, "ans": 2, "stem": "下列何者不屬於色彩三屬性？", "options": ["色相", "濃度", "明度", "彩度"], "exp": "色彩三屬性為「色相、明度、彩度」，不包含「濃度」。"}, {"id": 181, "ans": 1, "stem": "下列何種色彩稱為無彩色？", "options": ["黑色", "灰藍色", "乳白色", "棕色"], "exp": "黑、白以及各種不同明度的純灰色不含任何色相（彩度為 0），稱為「無彩色」；灰藍、乳白、棕色皆帶有些微色相傾向。"}, {"id": 182, "ans": 2, "stem": "中國傳統水墨畫講求「墨分五色」是指（　）的充分活用與表現。", "options": ["色相", "明度", "彩度", "顏料"], "exp": "中國水墨畫所謂「墨分五色（焦、濃、重、淡、清）」係指透過墨汁加水稀釋所呈現的豐富深淺層次，即「明度」的充分活用與表現。"}, {"id": 183, "ans": 4, "stem": "下列何種色彩屬於暖色？", "options": ["藍色", "青色", "綠色", "橙色"], "exp": "紅、橙、黃等令人聯想到太陽與火焰的色彩屬於「暖色」，選項中「橙色」為典型暖色。"}, {"id": 184, "ans": 4, "stem": "下列何種色彩屬於寒色？", "options": ["紅色", "橙色", "黃色", "藍色"], "exp": "藍、青、藍綠等令人聯想到冰雪與海洋的色彩屬於「寒色」，選項中「藍色」為典型寒色。"}, {"id": 185, "ans": 4, "stem": "下列何種色彩配色屬於補色對比？", "options": ["紅色與黃色", "藍色與白色", "橙色與黃色", "綠色與洋紅色"], "exp": "在色相環中彼此相對約 180° 的色彩互為補色；印刷／光學補色對中，「綠色與洋紅色（紅紫）」互為補色對比。"}, {"id": 186, "ans": 2, "stem": "下列何種色彩較會給人輕快的感覺？", "options": ["棗紅色", "明黃色", "墨綠色", "藏青色"], "exp": "色彩的輕重感主要由明度決定：高明度淺色（如「明黃色」）感覺輕快活潑，低明度深色則顯得沉重。"}, {"id": 187, "ans": 3, "stem": "下列何種色彩較會給予沉重的感覺？", "options": ["天藍色", "翠綠色", "藏青色", "粉紅色"], "exp": "低明度的深暗色系（如「藏青色」）視覺份量最重，最容易給予「沉重、嚴肅」的感覺。"}, {"id": 188, "ans": 3, "stem": "人類可視光譜的波長範圍大約是", "options": ["330~680mm", "340~750mm", "400~700mm", "430~790mm"], "exp": "人類肉眼可見的可視光譜波長範圍大約在「400～700 nm」（註：原題庫將奈米 nm 誤印為 mm，正確物理數值為 400～700，對應選項 3）。"}, {"id": 189, "ans": 2, "stem": "眼睛所看到的香蕉，其「黃色」是", "options": ["光源色", "表面色", "透過色", "標準色"], "exp": "香蕉本身不發光，我們看到的黃色是光線照射到香蕉不透明表皮後反射黃光進入眼睛所見的「表面色（物體色）」。"}, {"id": 190, "ans": 4, "stem": "醫護人員在一般病房穿白色工作服，但在手術房則穿淺綠色工作服，其作用是", "options": ["不易髒", "環保色", "美觀", "補色心理"], "exp": "外科醫師開刀時長時間注視鮮紅色血液，看白牆會因視覺疲勞產生青綠色的「補色殘像」干擾視線；改穿淺綠色手術服與布巾可中和紅色視覺疲勞，即利用「補色心理（生理補色殘像原理）」。"}, {"id": 191, "ans": 4, "stem": "注視白紙上的綠色圖形 30 秒後，將視線移往另一張白紙上，此時視覺會產生（　）圖形。", "options": ["綠色", "黑色", "灰色", "紅色"], "exp": "此為「陰性殘像（補色殘像）」現象：長時間注視綠色後視錐細胞疲勞，移向白紙時會浮現綠色的補色——「紅色」圖形。"}, {"id": 192, "ans": 3, "stem": "在一純色中加入白色會使得", "options": ["明度降低、彩度降低", "明度降低、彩度提高", "明度提高、彩度降低", "明度提高、彩度提高"], "exp": "白色為無彩色且明度最高，在純色中加入白色會使其變淺亮（「明度提高」），但同時稀釋了色彩純度（「彩度降低」）。"}, {"id": 193, "ans": 2, "stem": "色立體的中心軸為", "options": ["彩度階段", "明度階段", "色相階段", "濃度階段"], "exp": "在曼塞爾（Munsell）等色立體結構中，貫穿正中央由下（黑）到上（白）的垂直中心軸代表無彩色的「明度階段」。"}, {"id": 194, "ans": 2, "stem": "以色光的原色混合，次數越多，其亮度", "options": ["不變", "越高", "越低", "不一定"], "exp": "色光混合屬於「加法混色」，每多混合一種色光就增加更多光線能量，混合次數越多其亮度「越高」（最終趨近白光）。"}, {"id": 195, "ans": 3, "stem": "以色料的原色混合，次數越多，其亮度", "options": ["不變", "越高", "越低", "不一定"], "exp": "色料混合屬於「減法混色」，每多混合一種顏料就吸收掉更多光線，混合次數越多其亮度「越低」（最終趨近黑濁色）。"}, {"id": 196, "ans": 1, "stem": "超市冷凍肉品陳列架上，何種光源照射較能在視覺上提高肉品的新鮮度？", "options": ["紅色光", "綠色光", "黃色光", "白色光"], "exp": "利用同色光照射可提高該物體彩度與鮮明度，超市在肉品架上使用帶「紅色光」的燈具照射，能讓肉品色澤更紅潤、視覺上提高新鮮度。"}, {"id": 197, "ans": 2, "stem": "影響色彩輕重感覺最主要的屬性是", "options": ["色相", "明度", "彩度", "濃度"], "exp": "色彩的輕重感主要取決於「明度」：明度愈高感覺愈輕盈、明度愈低感覺愈沉重。"}, {"id": 198, "ans": 3, "stem": "在白色的背景上，下列何種純色的注目性最高？", "options": ["黃色", "綠色", "紫色", "橙色"], "exp": "在「白色（高明度）」背景上，明度最低、與白底形成最大明度反差的純色「紫色」具有最高的注目性與明視度。"}, {"id": 199, "ans": 2, "stem": "下列何者色彩搭配的明視度最高", "options": ["綠底黃字", "黑底黃字", "紅底橙字", "黃底白字"], "exp": "色彩搭配的明視度取決於圖與地的「明度差」，「黑底黃字」結合最低明度的黑與純色中最高明度的黃，明度對比最極致，明視度最高。"}, {"id": 200, "ans": 2, "stem": "最能製造陰影，產生立體感，對紋理的描寫效果特佳的光線為", "options": ["正面光", "右前側面光", "逆光", "頂光"], "exp": "「右前側面光（斜側光）」能讓物體產生清晰的亮面、灰面、暗面與投影，最能塑造立體感並細膩呈現表面紋理（正面光較平淡、逆光僅剩剪影）。"}, {"id": 201, "ans": 4, "stem": "下列何者不屬於平面設計的範圍？", "options": ["商業設計", "包裝設計", "印刷設計", "服裝設計"], "exp": "商業設計、包裝設計與印刷設計皆屬視覺傳達／平面設計範疇；「服裝設計」屬於立體穿搭與織品造形領域，不屬於平面設計。"}, {"id": 202, "ans": 2, "stem": "平面廣告不包括", "options": ["海報", "影片", "傳單", "月曆"], "exp": "海報、傳單與月曆皆為印刷靜態媒介的平面廣告；「影片」為動態影音媒體廣告，不包括在平面廣告中。"}, {"id": 203, "ans": 4, "stem": "古文可說是我國最早的文字，古文是指", "options": ["大篆和小篆", "金文和大篆", "八卦和書契", "甲骨文和鐘鼎文"], "exp": "中國書法與文字學中最早具系統性的古文字為商代「甲骨文」與商周青銅器銘文「鐘鼎文（金文）」。"}, {"id": 204, "ans": 4, "stem": "宣導公共場所嚴禁吸菸的海報是屬於", "options": ["藝文海報", "商業海報", "企業海報", "公益海報"], "exp": "宣導公共場所嚴禁吸菸、環保或交通安全等不以營利為目的、促進社會大眾福祉的海報，屬於「公益海報」。"}, {"id": 205, "ans": 1, "stem": "所謂 Cable TV 是屬於", "options": ["有線電視", "無線電視", "教學電視", "購物電台"], "exp": "「Cable TV」即透過實體同軸電纜或光纖線路傳輸訊號的「有線電視」。"}, {"id": 206, "ans": 2, "stem": "製作電腦網頁，應設定何種解析度為宜", "options": ["150 dpi", "72 dpi", "400 dpi", "250 dpi"], "exp": "傳統電腦螢幕顯示與網頁圖片設計的標準預設解析度為「72 dpi（72 ppi）」。"}, {"id": 207, "ans": 3, "stem": "設計中經由組合方式可以達成「群化效果」，試問下列組合方式，何者不利於群化效果？", "options": ["相同色相不同造形", "不同色相相同造形", "不同造形不同色相", "相同造形不同位置"], "exp": "完形心理學的「群化效果」靠相似性（同色相或同造形）或接近性凝聚整體感；若「不同造形又不同色相」缺乏共通視覺線索，最不利於群化效果。"}, {"id": 208, "ans": 3, "stem": "下列何者不是點陣繪圖適用的作業？", "options": ["相片上色處理", "像素藝術", "名片設計", "手繪式的寫實繪圖"], "exp": "相片上色、像素藝術與寫實電繪皆適合點陣繪圖；「名片設計」包含大量細小文字與企業標誌，印刷時要求邊緣極度銳利不失真，最適合向量軟體而非點陣繪圖。"}, {"id": 209, "ans": 1, "stem": "若以色塊表現，處理同一面積圖形，則下列何種繪圖軟體處理的圖檔檔案最小？", "options": ["Corel Draw", "Adobe Photoshop", "Corel Painter", "3D Studio Max"], "exp": "向量圖僅記錄幾何節點與填色數學公式，處理大面積純色色塊時檔案體積極小；四個選項中「Corel Draw」為向量軟體，故檔案最小。"}, {"id": 210, "ans": 1, "stem": "下列哪一套繪圖軟體，其模仿自然繪畫的筆觸質感效果最佳？", "options": ["Painter", "Photoshop", "Illustrator", "CorelDRAW"], "exp": "Corel「Painter」專為數位藝術插畫打造，內建極度逼真的油畫、水彩、粉彩與炭筆等自然媒材筆刷引擎，模仿自然手繪筆觸質感效果最佳。"}, {"id": 211, "ans": 4, "stem": "下列哪一套繪圖軟體，其圖像無論放大到多大，影像品質仍維持不變？", "options": ["Painter", "Photoshop", "3D Max", "CorelDRAW"], "exp": "「CorelDRAW」屬於向量繪圖軟體，圖形以數學貝茲曲線記錄，無論放大到多大尺寸都不會出現鋸齒，影像品質維持不變。"}, {"id": 212, "ans": 1, "stem": "dpi 表示", "options": ["每吋的點數", "每公分的點數", "每吋的線數", "每公分的像數"], "exp": "「dpi（dots per inch）」表示每英吋（每吋）長度內所包含的「點數」。"}, {"id": 213, "ans": 2, "stem": "某一印刷品為 100 線，其原稿掃瞄時應設為", "options": ["100dpi", "200dpi", "300dpi", "400dpi"], "exp": "印刷印前實務的掃描解析度經驗公式為：掃描解析度 ＝ 印刷網線數（lpi）× 2（品質因數）× 放大倍率。100 線原寸掃描 ＝ 100 × 2 ＝「200 dpi」。"}, {"id": 214, "ans": 3, "stem": "某一印刷品為 175 線，當原稿放大 200%時，其掃描應為", "options": ["175dpi", "350dpi", "700dpi", "1200dpi"], "exp": "依公式：掃描解析度 ＝ 175 線 × 2 × 200%（2 倍） ＝ 175 × 4 ＝「700 dpi」。"}, {"id": 215, "ans": 3, "stem": "有一張 600×300 像素大小的圖片，若將圖形解析度設定為 300dpi，則其列印尺寸應為（　）英吋。", "options": ["4×2", "1×1/2", "2×1", "8×4"], "exp": "列印英吋尺寸 ＝ 像素數 ÷ 解析度（dpi）：寬 ＝ 600 ÷ 300 ＝ 2 英吋，高 ＝ 300 ÷ 300 ＝ 1 英吋，故列印尺寸為「2 × 1 英吋」。"}, {"id": 216, "ans": 3, "stem": "有關電腦印前作業軟體及特性，下列敘述何者錯誤？", "options": ["Photoshop 是點陣式繪圖軟體，Illustrator 是向量式繪圖軟體", "向量式比點陣式繪圖軟體更適合縮放圖形，而不致影響輸出品質", "向量式與點陣式繪圖軟體均適合於文件內輸入內文", "一般相同面積的向量式圖檔比點陣式圖檔之儲存空間小"], "exp": "點陣繪圖軟體（如 Photoshop）文字轉點陣後放大易模糊且缺乏長文排版功能，並不適合大量輸入文件內文，故選項 (3) 敘述錯誤。"}, {"id": 217, "ans": 4, "stem": "在 Photoshop 軟體功能中何者可以快速選取相近似的顏色？", "options": ["圖章工具", "套索工具", "筆形工具", "魔術棒工具"], "exp": "在 Photoshop 中，「魔術棒工具」可依據容許度設定，一鍵快速選取相連或相近似顏色的像素區域。"}, {"id": 218, "ans": 1, "stem": "欲修補數點陣圖檔上的瑕疵，可使用 Photoshop 影像軟體中的何種工具？", "options": ["圖章工具", "套索工具", "筆形工具", "魔術棒工具"], "exp": "Photoshop 中的「仿製印章（圖章工具）」可取樣周圍完好影像像素，精準覆蓋修補點陣照片上的刮痕、汙點等瑕疵。"}, {"id": 219, "ans": 2, "stem": "若要保留所有 Photoshop 功能(圖層、效果、遮色片...等)，應儲存成下列哪一種檔案格式？", "options": [".psp", ".psd", ".pdf", ".ppt"], "exp": "「.psd」是 Adobe Photoshop 的原生專屬檔案格式，能完整保留所有圖層、文字、效果、遮色片與色版資訊以便日後繼續編輯。"}, {"id": 220, "ans": 1, "stem": "英文字型中代表斜體字的是", "options": ["italic", "bold", "medium", "light"], "exp": "英文字型樣式名詞中：「italic」代表斜體字、bold 代表粗體、medium 代表中等粗細、light 代表細體。"}, {"id": 221, "ans": 2, "stem": "下列何種版面空白間隔配置最易於閱讀？", "options": ["行間＜段間＜字間＜欄間", "字間＜行間＜段間＜欄間", "段間＜欄間＜字間＜行間", "欄間＜行間＜段間＜字間"], "exp": "依據完形接近性原則，字排得最緊密才能看成一行、行比段近才能看成一段、段比欄近才能區分欄位，故最易閱讀的間距大小順序為：「字間 ＜ 行間 ＜ 段間 ＜ 欄間」。"}, {"id": 222, "ans": 2, "stem": "在平面設計上，我們所做的造形稱為圖，圖的周圍即是", "options": ["天", "地", "線", "畫"], "exp": "平面設計與完形心理學中，主體造形稱為「圖（Figure）」，襯托在圖形周圍的背景空間稱為「地（Ground）」。"}, {"id": 223, "ans": 4, "stem": "圓、橢圓和拋物線等是屬於", "options": ["幾何直線", "自由曲線", "徒手曲線", "幾何曲線"], "exp": "圓、橢圓、拋物線與雙曲線皆可由精確數學方程式與圓規工具繪製，屬於「幾何曲線」。"}, {"id": 224, "ans": 2, "stem": "同大小的點等距離密集由左而右排列成線，此種線稱為", "options": ["積極的線", "消極的線", "曲線", "平行線"], "exp": "沒有實際畫出連續線段，而是透過相同大小的點等距密集排列、藉由人類視覺心理自動連結而成的線，稱為「消極的線（暗示線）」。"}, {"id": 225, "ans": 2, "stem": "下列何種造形屬於自然造形？", "options": ["塑膠花", "貝殼", "房子", "汽車"], "exp": "「貝殼」是自然界生物生長形成的天然結構，屬於自然造形；塑膠花、房子與汽車皆屬人為造形。"}, {"id": 226, "ans": 4, "stem": "下列何者不屬於「對稱」的範圍？", "options": ["人體的兩邊", "水邊的倒影", "車輪的輻線", "花朵的色彩"], "exp": "對稱屬於形態結構上的鏡像或旋轉對應關係（如人體兩邊、水邊倒影、車輪輻線）；「花朵的色彩」屬於色彩屬性，不屬於形態對稱的範圍。"}, {"id": 227, "ans": 3, "stem": "以下何種技法較有可能產生偶然形態？", "options": ["摩擦法", "拼貼法", "渲染法", "拓印法"], "exp": "「渲染法」利用顏料與水分在紙面上自然流動、滲透與暈開，難以完全精準預控結果，最容易產生自然生動的「偶然形態」。"}, {"id": 228, "ans": 3, "stem": "將視覺對象從其背景浮現出來，稱為圖與地的關係，下列有關圖與地的敘述，何者不正確？", "options": ["在大小面積的比較中，小面積者較易成為圖", "若相鄰二形均具有對稱形時，凸形者較易成為圖", "在對稱圖形與非對稱圖形的比較中，非對稱圖形較易成為圖", "若靜態與動態兩者比較，動態者較易成為圖"], "exp": "依據圖地反轉法則，結構完整且具有「對稱性」的圖形比非對稱圖形更容易浮現成為「圖」，故選項 (3)「非對稱圖形較易成為圖」不正確。"}, {"id": 229, "ans": 4, "stem": "比例常運用於建築、工藝和繪畫上，尤其是被稱為「神聖比例」的黃金比例，請問下列何者最接近黃金比例？", "options": ["21 吋電視螢幕", "電腦桌", "A3 紙張", "國旗"], "exp": "中華民國「國旗」標準長寬比例為 3：2（1：1.5），在四個選項中最接近黃金比例 1：1.618（A3 為 1：1.414、傳統 21 吋電視為 4：3 = 1：1.333）。"}, {"id": 230, "ans": 2, "stem": "柯比意著名的人體尺寸將人體區分為三部份，除了頭部到肚臍、肚臍到腳底以外，尚有", "options": ["肩膀到指尖", "舉高的指尖到頭部", "舉高的指尖到肩膀", "展開的雙手"], "exp": "現代建築大師柯比意（Le Corbusier）著名的「人體模矩（Modulor）」以黃金比例將站立舉手的人體分為三段：腳底到肚臍（113cm）、肚臍到頭頂（70cm）、頭頂到「舉高的指尖」（43cm）。"}, {"id": 231, "ans": 4, "stem": "紀元元年的建築文獻「建築十卷」中，作者維特魯維斯（Vitruvius）提及人體的顏面是全身尺寸的", "options": ["1/6", "1/8", "1/9", "1/10"], "exp": "古羅馬建築師維特魯維斯（Vitruvius）於《建築十卷》中記載了古典人體比例法則（後被達文西繪成《維特魯威人》），指出人體的「顏面（下巴至髮際）」恰好是全身高度的「1/10」。"}, {"id": 232, "ans": 3, "stem": "下列何者非「完形法則」？", "options": ["閉鎖性法則", "連續性法則", "開放性法則", "接近性法則"], "exp": "完形心理學（Gestalt）常見組織法則包含接近性、相似性、連續性、閉鎖性與簡潔性法則，並沒有「開放性法則」。"}, {"id": 233, "ans": 3, "stem": "畫素描時，壓抹是一種重要的輔助技法，下列敘述何者錯誤？", "options": ["壓抹的工具有棉布、衛生紙、海綿等", "利用壓抹的技法，可以做出比較柔和均勻的調子", "壓抹時，適度使用報紙沾浸去漬油為佳", "利用紙筆可以處理小面積的細節調子"], "exp": "素描壓抹是用乾的棉布、衛生紙、海綿或紙筆柔和炭粉與鉛筆灰調；使用報紙「沾浸去漬油」會弄髒油汙毀損素描紙且具危險性，故選項 (3) 錯誤。"}, {"id": 234, "ans": 3, "stem": "解構傳統透視觀點的思維，創造出新立體觀點，形塑特有的畫面內容與形式，是屬於哪一種藝術風格？", "options": ["普普藝術", "歐普藝術", "立體主義", "表現主義"], "exp": "「立體主義（Cubism）」（畢卡索、布拉克）打破文藝復興以來的單一焦點透視，將物體拆解並在同一畫面上同時呈現多視角切面，創造出全新的立體觀點。"}, {"id": 235, "ans": 4, "stem": "印刷品因材質不同而適用不同的印刷方式，請問何者不適用於紙張印刷", "options": ["平板印刷", "凸版印刷", "凹版印刷", "熱轉印"], "exp": "平版、凸版與凹版皆為傳統紙張印刷主力；「熱轉印」主要用於將轉印紙上的圖案透過高溫高壓轉印至布料、馬克杯、金屬板等特殊材質上，非一般紙張印刷方式。"}, {"id": 236, "ans": 3, "stem": "彩色四色印刷的四種原色油墨係指", "options": ["紅、橙、黃、綠", "藍、綠、紅、黑", "青、洋紅、黃、黑", "黑、白、紅、藍"], "exp": "彩色四色印刷（CMYK）所使用的四種標準原色油墨為：「青（Cyan）、洋紅（Magenta）、黃（Yellow）、黑（Key/Black）」。"}, {"id": 237, "ans": 3, "stem": "下列何者對色光三原色之敘述錯誤", "options": ["不能再分解", "不能由其它色光混合出來", "為紅、黃、藍光", "紅和綠光相混合時可得到黃色光"], "exp": "色光三原色為「紅、綠、藍光（RGB）」，並非紅、黃、藍光（紅黃藍為傳統繪畫顏料三原色），故選項 (3) 敘述錯誤。"}, {"id": 238, "ans": 3, "stem": "我國文字的發展，最早可追溯自遠古時期公元前 10000 年的", "options": ["小篆", "甲骨文", "結繩記事", "書契"], "exp": "在正式文字發明之前的遠古時代，中國先民最早用來記錄事件與數量的記事方式可追溯至「結繩記事」。"}, {"id": 239, "ans": 2, "stem": "中國與埃及在最早的文明發展史上，有哪一方面之共同性？", "options": ["繪畫的演變", "象形文字的發明", "宗教的信仰", "產業革命的發生"], "exp": "古中國（甲骨文）與古埃及（聖書體）兩大古文明在文字起源上，皆以描繪自然物體輪廓特徵起家，共同點為「象形文字的發明」。"}, {"id": 240, "ans": 2, "stem": "下列何者為非？", "options": ["中國的文字是屬於表意文字", "埃及的象形文字，屬於表意文字", "羅馬字母文字為表音文字", "日本的假名為表音文字"], "exp": "古埃及象形文字（聖書體）發展成熟後包含大量表音符號（單音、雙音、三音符號）而非純粹表意文字，題庫依文字學分類判定選項 (2) 為非。"}, {"id": 241, "ans": 4, "stem": "文字造形的設計領域包括", "options": ["字體設計", "文字應用設計", "文字編排設計", "以上皆是"], "exp": "文字造形設計領域廣泛涵蓋「字體設計（造字）、文字應用設計（標準字/海報）與文字編排設計（版面排版）」，故「以上皆是」。"}, {"id": 242, "ans": 4, "stem": "下列何者不屬於字體設計的範圍？", "options": ["企業識別系統的基本系統設計", "手繪 POP 字體", "書法", "書籍內頁編排"], "exp": "CIS 標準字、手繪 POP 與書法皆聚焦於字體本身造形設計；「書籍內頁編排」則屬於版面編排設計範疇，不屬於字體設計範圍。"}, {"id": 243, "ans": 1, "stem": "一般而言，在報紙、雜誌及書籍中，較常見的編排方式為", "options": ["齊頭齊尾", "齊頭不齊尾", "置中對齊", "不規則編排"], "exp": "報紙、雜誌與書籍等長篇閱讀印刷品，為了讓左右版心邊界整齊美觀、節省空間，最常見的編排方式為「齊頭齊尾（左右對齊）」。"}, {"id": 244, "ans": 1, "stem": "將行頭對齊、行尾不對齊，形成行頭一側整齊、行尾一側長短不一的文字編排方式是", "options": ["齊頭不齊尾", "齊頭齊尾", "齊尾不齊頭", "置中對齊"], "exp": "每一行文字左端（行頭）整齊切齊，而右端（行尾）依字數自然換行呈現長短不一的編排方式，稱為「齊頭不齊尾（靠左對齊）」。"}, {"id": 245, "ans": 1, "stem": "印刷字體中，易讀性最高的字體是", "options": ["明體", "黑體", "楷體", "宋體"], "exp": "中文印刷內文字體中，「明體（宋體系統）」橫細直粗、字尾帶襯線（飾角）能自然引導視線水平流動，長時間閱讀最不費力、易讀性最高。"}, {"id": 246, "ans": 3, "stem": "中國傳統古代建築及西方教堂，常富有安穩、莊嚴肅穆之感受，主要是因為具備下列何者美的形式原理應用？", "options": ["漸層", "律動", "對稱", "比例"], "exp": "中國傳統宮殿廟宇與西方宏偉教堂皆嚴格採用中軸線左右「對稱」佈局，因此能營造出安穩、莊嚴肅穆的空間氣勢。"}, {"id": 247, "ans": 2, "stem": "能夠產生靜態平衡效果的構圖，除了平行移動之外，以下何者亦具有靜態平衡的視覺效果？", "options": ["對比", "鏡照", "漸變", "反覆"], "exp": "靜態平衡強調穩定無動勢，除了等距平行移動反覆外，左右或上下完全對應的「鏡照（鏡射對稱）」同樣具有高度靜態平衡的視覺效果。"}, {"id": 248, "ans": 4, "stem": "軍隊的迷彩服以及動物、昆蟲身上的保護色，都具有偽裝與擬態的效果，此種視覺現象與下列何者相近？", "options": ["對稱", "平衡", "對比", "群化"], "exp": "迷彩服與動物保護色利用與周遭環境相似的色彩與斑紋，讓視覺大腦將其與背景歸為同一群組而不易分辨出來，與完形心理學中的「群化」現象最相近。"}, {"id": 249, "ans": 4, "stem": "矛盾圖形的表現形式有", "options": ["型態交錯、轉折與重疊的利用", "輪廓線轉換的利用", "透明性或明暗的利用", "以上皆是"], "exp": "矛盾圖形（不可能圖形，如艾雪作品）常綜合運用「型態交錯轉折重疊、輪廓線共生轉換以及透明性或明暗反轉」來欺騙大腦空間認知，故「以上皆是」。"}, {"id": 250, "ans": 2, "stem": "下列何者為中國傳統水墨畫的技法之一，運用在設計作品上可展現東方傳統藝術人文味道？", "options": ["彈線法", "飛白法", "噴刷法", "拓印法"], "exp": "「飛白法」是中國傳統書法與水墨畫中，毛筆含墨較少、快速運筆時在紙面留下絲絲露白筆觸的經典技法，運用在設計中極具東方人文與速度氣韻。"}];
+    const IMAGE_ASSETS = {"p3_Image25": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATAAAADXCAIAAAASr5oqAAAinklEQVR42u2dezzV9//A35/LueQglyJTm1oKqUUZ6UKUrZFVpFRDrRCl29bFZl2M1hatdFlXVqlQ33wrtWV91UqkbVopUT3SGLoQOQ7O5fP5/fH+7nzPD2vOcY7j8nr+4XF8HOfy/ryf79f7/iZkMhnqvpAkKX/MMAwCgM4N3b1tFAqFDx48QAiZmZmZmpqyLAu3HOjUmbZ7x8aIiAhHR8d333330KFDBEHA/QYgQmrNxujo6MTERKivAiCkllUsLCzcsGFDamqq/DqERwCE1IKNjx8/3rx5c1paWk1NDdxdANqQWiYnJ2f//v01NTV8Pj8kJOTNN9+EewyAkNoMkoaGhn5+fpcuXdq5cyeXy4V7DECVVTuwLOvi4pKbmztkyBCEUF1dXfceZe0YCIKQt8ChbwyEVE5IMzMzMzMzlmUJgoBRx/ZXN/CD6upqiUTSu3dvPp8PWoKQSiDPK9Ct2n4ba2trDx48eObMmdLSUizkuHHjQkND33nnHZZlobwDIV9XrYL8oV4by8rKfH19b9y4Ib9YWlpaUFBw7NixvXv3zp49G1dJIK3UnPLdI/cotnOA9pduDMOsW7cO22hgYLB69erNmzfb2toihF69ehUaGlpUVAQJDkK2bmNFRcX06dPz8/MVp5ID7RGysrIyJycHK5eQkLBly5a1a9empKQYGBgghGpra7OysiChoMraio337t3z8fEZNWrUoEGDoAalFliWNTY2vnjxYllZWXl5uZeXF76uq6srL/L09PQgoUDI5jZeuXLF398/KCgoNjYWtej9Y1m2sbERP5ZKpXCz2y4kl8sdNGjQoEGD8JXKysqioqLY2Njq6mqE0OjRo6dMmQIJ1dFCdtoBKFxOnzp1KiQkZP369UuXLm31E5IkOXz4cCMjI5Zl+/XrBzdbKSdxdYMkSZlM9tFHH/3000/4Tz4+Pvv37zc0NITBD420F1odOpfXTOrr62UymUAgoChK8T5p3cZt27Zt3rx59+7dvr6+r/lUYrEY5xuapjkcDtRpVUjtp0+fOjo6VlVVCYVChNCIESNCQ0ODg4NJkoT07AghSZIsKSk5duxYVlZWeXm5VCrt3bv36NGj/fz8XF1dtRstsY2rVq1KS0tLTk4eP37868sI2DGgvfmDIIRCYVFRkb6+/s8///zJJ5/U1tYihL744ouNGzfCaKRmhcR11IyMjIULF1ZWVjZ7KofD+fTTTzdt2qStopEkyaampsDAwDt37qSnp1taWoJjGi34WvL555/HxMQghAwMDPLz8y0sLOAWaLANSRBESUnJ/Pnznz9/jhAyNzefPXu2np7e+fPn8/LyJBJJbGzs0KFDAwICOl5IkiRfvHjh5+cnkUh+/vlnY2NjmUwGQ2Eaior19fUvX758+fKlSCQaPXo0TmeSJEeOHImfU1NTU1paamFhAcml5nze7PcjR45gG3k83smTJ7du3bp+/frMzEx7e3v8hJSUlNeUoOrNFoo2Pnz40N3dHXfHGxsbMwwDNmou5bOysuzt7R0dHd97772ioiKSJPEdv3nzJn6OQCDo27cvpJUGhcT528LCIiAgwN3d/aOPPnJycsIdOfr6+qNHj5Z383RAeCRJUiwWywvm3NxcNzc3d3f31NTUXr16QTVJ0+BI2NDQUFtbu3jx4tzc3MePH+/Zs2fXrl34Ce7u7oMHD4YGpMY7deShT7HjWyQSOTk53blzByE0b968I0eOaLQ1T5Jkdna2VCp1cXFBCGVkZAQEBKxbt+6TTz6BvpkOayCkpqYGBAQ0NTUhhGia1tfXx4OQCCFra+szZ84MHjwY7oXGq6wMwzAMg5cvob+GoZYtW4ZtJEkyMDAQaXJWMUmS9fX13333nb6+PkJo//79gYGB27dvBxs7so3Asqyfn9+ZM2fGjRvH5/OlUim2sW/fvgsXLszMzAQbOyhCNnOjrq4uJCTk+PHj+MqKFSvi4+M1HR6PHj1aWVm5ePHibdu27dmzJzEx0cPDA3rYNR0S5SWy4kWJRFJQUPDo0aOGhgYjI6Nhw4bhjhywsaOFJEmysLAwODj42rVr+EpQUNDevXu5XK7mbgZJkrdu3frtt9/Mzc0PHz5879691NRUS0tLyAGatlEkEi1ZsmTlypW2trbNnGz2ZCgZO7TKiqsuJElevHjRw8MD20jT9KZNmw4cOKBRGwmCEIlEly9fnj17dlJSUlZW1rfffltTU4NnOUOfqtolxLLhhF2+fPn9+/f79+/fahNGEbCxQ4XEcwNSUlKmT59eVlaGEDIxMUlNTY2KiqIoSqNhiiCICxcuTJw48Y8//sjKyqqsrPT09Pzoo49+++03Ho8HQqrXxrq6upycHLyUdO/evefPnz9+/LiBgQHURLQL3dLG9PT0gIAAsViMEHJycjp69Ojbb7+tWIGR37Nmv7Yzizx69IimaaFQOHHixJcvX44aNWrhwoWzZs0yNDSEKqvauXr16pUrV8aMGXPjxo2oqKgTJ0689dZbkMidTsiHDx8uXLgQ24gQMjY23rdvn0gkwr/KZDJra+vw8HA8e27z5s2Wlpa+vr7NhFF2Qw28RD0/P//Jkyfz5s0bPnz48uXLvb29YUslDdVEWJbNz8+3srJ68eKFv7//6tWr3dzcIGU6l5C4ThgfH19VVSW/mJGRkZGRofgPjo6OS5YswY/79OmzdOnSvLy86OhoHo+HzWFZFkfOtjtJEMRPP/2UlpYmFouPHDkydepUvLgEVNSQkI8ePTIyMjIxMVm4cOGkSZPwkJJIJOrVqxc0ETtLG5IgiNra2mvXrgkEAt2/QUdHp0+fPviesSy7aNGizMzMn3/+2cXFpaCgAPcTNDQ0ZGZmtn2TG/lpHPPnzz916tS0adNwYxVsVEufTavk5eW5u7ufOHHizp07M2fO3LJly6efflpSUtKTG+o4xbSeAv+LkCzL8vn8kydPvmbSNsMwurq68ujHMIytre3ly5c/++wzDw+PDRs2BAcH6+rqnj59GteF/rG4JQhCLBYnJyf7+PiYm5tDVFQXhYWF/fr1MzAwaHYLSJKsqampq6sbMmRIWVlZWVmZh4fH+PHj4+PjbWxsemzikyRZXl6O54RxuVwtVhNaWX71j//T7LbhkjgjI2PJkiVjx47dvXv3Dz/8EB4enpOT84/zOfC8nDFjxuzYscPV1RVsVEveYhjGyckpKipq6tSpLW/WlStXBALBkydPfH19+Xx+ZGTkmjVrNDqg1SUSLScnZ86cObdv39bT09Pmil/FX1iWZdpASz9ZlvX09MzNzRUKha6uro2NjQ0NDUFBQQ0NDf+4LoQgCF1dXdxoBDTdesST4IRC4dy5c62srH744YeoqKgebiOGoihdXV2tV1nVs4oKm2xqapqenj5z5szQ0ND6+vrs7Ow1a9Yg2ERcS0V+y2QnCKK8vLy6unrJkiW+vr7Z2dkuLi7QXO9U0Oq6/bdv3/7+++91dHQcHR137tzZ0NBw7NixhISE4cOHL1q0CMEu152Da9eupaamhoWFhYWFQYu9M5ak6oqQVlZWISEhw4cPf/Lkib6+vqen59mzZ1etWrVy5cr//Oc/ECQ7Q8ysq6u7f/9+TEwM2NjNIyTLshwOZ8iQIUOGDBGLxcXFxTk5OY2NjR9++KGpqemXX3759ttvw0SQjrEO/6QoSkdHB/3Vx4P+2m01MjKSz+fDjejmQiKFRQAcDsfW1tbW1vbVq1ePHj0aMWLEq1evoqOjt27dClMlNa1idXX1+fPnf/nll+Li4vj4+Nu3b3/wwQf4tEyGYbhcLp4UBcmlQtp2TLqpf+dyuZn6+vp2dnYIobFjx/76668VFRUcDkdHRwcakxrKMQkJCTt27DA2NnZ2dtbV1dXT07t8+fKuXbsmTZq0efNmXBpC4isL3giTpmkej9cRm9do7qXlwyS6urouLi737t1bsWIFXtsFt1m9OYZl2eDg4G3btn3zzTe5ubnx8fHm5ubBwcHp6enp6ellZWXjxo0rKSmBlFchbQmC+OSTT1JSUjqmH6Qj7hCO9VVVVXg9FxTSas8xUVFRV69ezc7OnjZtGk5wqVRaX1+PEBo2bNjZs2fHjBnj7+/flmFhoCWlpaU1NTUdVNnpsG9FURSHw4G7q3Yhf//994MHD6amppqZmbU6bQMhtHfvXqlUmpCQACmmAhwOp8MmrkB52SlagCqDZfP29h4+fDhS6GWVNw3kP7/44oujR4/iINmetwO6WKcOoGyIk0gkqvXg4f+9efPmhg0bpFIpnpaMm5Qsy0qlUsWLTk5OOJyOHj36NTub/UN2oWkYUgYhu7mQX3311alTp2iaVk3I4uLitWvXbty4UdHq+/fvr1q1KiYmRu4eXgY5d+7cPn36qCAkwzC9evVKSkqCI1VAyO4M3gF1/PjxKlQIKYp68eLFp59+umbNmoEDBypGyMWLFwcGBo4bNw6fVItrsKGhobNnz544caJqx9dSFGVmZgZ9ciBkNxdy6NChQ4cOVfkVYmJiBgwYMHbsWMWLvXv3trOzc3Z2ll+RSCQcDsfT01N+YI5qQHgEIbs57cniJEna29snJyfjdRvor7lyDMPgUwDkF3/44QeJRDJ48GCQqjMD/WZdnuDg4LNnzxYWFv5dpRfvSBYTEzNnzhxdXV2wEYQENFjjtbe3DwgI8PPze/bsWUsn8ZWwsDCZTBYREQEpBkICmhWSZdnY2NhRo0Y5OztfuHABS0jTtEAgQAg9ePBgxowZWVlZJ06cEAgEEB6hDQlo3EmKopKSkuLj4yMiIkxMTMaNG1deXn7o0KHdu3ffunVrwoQJ169fNzIyAhshQgIdATZt5cqV2dnZH3/8sVAorK2tff78+bvvvpuenn7w4EGwESIkoAUnTUxMFixYsGDBglu3bsn3IwcVIUIC2tSSYRiZTIYPgAAbQUgAAEBIAOiBbUiV1+DweDw8f7rZ/ug6OjqwS7LaaWxsVHlJR8+NTiQp3xns/0lC0zweT+XMr1SrQTkhCYIoLCx8+PChsksTuFwu3lYnMzNTJpPJJyjjw3nKy8shN6gXKyur3r17QzooxbNnz9LT0xVHawmCoCiqvLz81q1bly5dkh/T2EakUumbb745YsSIts/Ip5WykSCIzMzMxMREXJAo4T1N//nnny9fvty0aVOzAoNhGAsLCxMTE8gQaoFhGIIgEhMTORwOrMxoO8bGxjY2Nl9//XWz+hpFUUVFRZWVlQUFBcqukhGJRDNmzHjnnXdQm3euIVSo2KhwmymKOnTo0JkzZ06fPi3flq6Z6gi221Fr7atlOgOvCTZIYcNExeskSU6fPn3SpEnh4eEqyKLsem5VFsW2ZyuHvztgC3rn1R4nIRGUjTH/mLFV6OxQtlikNf0GLQtsKLmBrlKK4fghz7EdUMzBsAcAdKa2BiQBAHQeaHU1RtXeugWAzoZ683CrDTf675p8av8ysEsy0EXBh7upXchWDz6iW7WxpKRk6dKlTU1N6voEHA7n7t27tra26K9t0eA2A11IyJiYmLNnz0okEnW9II/H2759+6BBg5o52XqE1NfXnzFjhlQqVZeQLMv6+PhYWVkh6JEHupSKBEGsW7fu/v376tWBpulWp1K1PjFAc5vGg41Al6MjdSBgCjIAdCL5IQkAAIQEAACEBAAQEgAAEBIAQEgAAEBIAAAhAQBQMx29c7nmJj10FWB9NvAaOm6mDp7b/vTpUzXOWe9yUBRlamoK208B2hcS7/g4efLk+/fv90whWZY1NjbOzMx88803YU4v0CmqrC9fvqyqquqxyS2TyWDyMPC6uNXRBQDdo8/b4nA4sHMC0ImEBAAAhAQAEBIAABASAEBIAABASAAAIduDsgd6dTMkEgnM0QFeQ3tHBfHc1LbPOzE0NDQ2Nu7gGa34yBStT45hWdbIyAiOi+7O8U1JHVrJqypPHCEIQiaTPXz4sH///gKB4B8LfvlcVrFY3MGD43j2rEAgUNdGtyoLCXNZuzEEQQiFwoqKirfffhsf99ahQpIk+erVKzc3t507dzo5ObWxVNDKag+RSLRt27Y5c+YMHDhQ67cNVnt04/B49erVtWvXXrp0ic/nqxYn21tllUqlSr2xVuqNOjo6FEVt377d29vbxcWFoiiY2w1oAoZh2tlLQra/VOgSkzM9PDzu3r0rFAqPHDny/PlzWJYJaKjW2s6s1SPyJcuy9vb2EonkzJkzrq6uycnJv/zyC0mSoCXQ6eq9PURIhNCiRYsOHjx49erViIiIgoKC9PR0lmXBSQCE1A5Tpkx54403QkNDN23aZG1tXV5eHh0d/ezZM3ASACG10No2MjLy9fUViUQbN26MjIwcN24cl8uNi4urqKgAJwEQUgvMmjWLIIjPPvusrq4uNzd37dq1UVFRurq6MA4BdBJ61vp9BwcHOzu7oUOHfvjhhx988IGdnZ2DgwOCUysBiJBaqbVyOJzZs2eLxWIHB4dVq1bNmzevuroaMgEAQmoNHx8fe3t7hNCaNWusra1DQkIQQrDPDQBCaidIDho0aOTIkQzDEARx4MCB/Pz8+Ph4PPsccgMAQmrBSdyFwzBMnz59Dh8+/NVXX2VnZ4OQAAipZViWdXZ2XrduXVBQEMynA0BI7QvJsuyKFSvs7OwWLVoEjUkAhNS+kwghf3//vLy8oqIiEBIAIbXv5PTp0/39/efNmycSiaDiCoCQ2g+SW7ZsEQgEy5cvh4orAEJqGYZhaJpOTEw8f/78oUOHQEigSwpJ03T7V2R2HicHDhx44MCBdevW3blzByqugFaMUOU/5Ut7q6qqJBIJ3pWnq2wd8Pq66/vvvx8cHDxnzpy6ujpwElDKCJlMVlVVJZVK5Uao8FLKbXKFZ7T8+eef+/fv//HHHxsbG4uLi/v3729nZzd37typU6eiLj5RmyAIlmU9PT1NTU2TkpKabUiFvz7sUgUoqogQunnz5qFDh27evCkUCktLSy0tLSdMmLBw4cIRI0YoawSprI2HDx92dnbOz89ftmzZ/v37Bw8evGzZsqFDhy5btmzGjBnV1dVdOrDgPQQOHDhw+fLl7du3y6fU4XqI/DFkRADbKBaLV61aNXPmTIIgvvrqq/Xr11tZWa1fv76xsXHq1Knr169XelcKWdvAM84SEhJMTExOnjyJo0RTU5O9vX1+fj7Lss+ePZs2bZq9vf2LFy9YlpV1ZViWvXDhwoQJE2pqaliWxd/94MGD7u7ubm5uGzduxBdlQA+GZVmJRDJr1ix7e/u7d+9iI3JycpydnfHjvLw8GxubkJAQhmHanlvotofH69evb9q0KS0tzcXFhWVZgiAaGxtZlm1oaEAI9e3b9+TJk9OmTVuyZMnx48dx1a5LNyYdHR0FAgHDMCRJZmZmhoWFNTU1IYR4PB4Ehx4OriVt3br19u3b165dMzIywvlELBYzDNPY2Mjn8x0cHC5evDhhwoQDBw4sWrSojTqQbQzNDMN8+eWXwcHB2MaWr84wDEVR+/btu3HjxpUrV7p0vQ5/QUNDQ9xYLy4u/vjjj7GNCKFevXpBjgQhy8vL9+3bt3PnTiMjo1Y7YhiGMTc337p1a1xcXNubcuRrmotyEEL37t179OgRXj0oLyFa/jQzM/Py8kpOTpb3uzZ7nS7kJC7zhELhggULSktLIRf2cAOb5eSzZ88OHDjQzc0NKQwxtPzp7e1tYGDw448/tvoiqguZn59vYWExYMAA+V8RQhRFkSSJT4+Rv4Gbm9ujR49wCG32Il3LSVzrjoiIyM7OhsAIQjbLzL/++uv48eMV/yo3U9EIiqJGjRqVm5vb8kVa1YFu9Y03btx4+vRpLpf73yfRdGlpqUgkGjNmjDw648N2CgsLg4KC9PX18XWKourq6kpKShwcHCiKwlqyLCuVSiMjI2fOnNlVGpY4HbZs2ZKYmIgQmjFjhr6+flJSEmTNHtiVWldXFxAQ8OTJE5qm0V9d7kVFRQYGBhcvXpSfHUBRVG1t7R9//DFmzBj5YTscDqesrKyuru7mzZu4Kwj9NTNsz549dnZ2zQZF6JZVNYSQl5eXjY0Nh8PBF7lcbkZGxo0bNyIjI+ULfAmCaGho+Pzzz4OCgqytrfHHomk6Ly/v9OnTkZGRciERQlKp1M7Orgt18xAEcfbs2aioKISQlZXVvn37oqOjIXf2QFiW5fF4ixcvFgqF8nYgTdPx8fHm5ub+/v5isVh+saCgICkpac2aNfIDzng83q5du6RS6dKlS+WHr+E+0QEDBrQ0gm71E4waNWrUqFGKF42MjHJycqZMmYILCYxMJouLi5s8efLIkSPlF4uLi4cNGzZjxoxWm7ldpVC8e/duSEiIRCLBgdHY2FgkEkHu7JlCcjgcDw+PZtcLCgru3r37wQcfKF40NTU9d+6cr6+v4sU9e/Z4e3t7enq2xYjW25DM/wchhOccHDt2TP5XhFB9fb1MJsPDHviKWCw+evQofm+mBV3FxhcvXgQFBVVUVOjq6iYlJTk6OuJqAn4CrjjA9IAe5WTLnPz+++9fu3btyZMnikY0NDTIZLLGxka5EXfu3Ll9+/bkyZPbaESbumIZhtHR0Vm6dGl0dPSLFy9a7cDFF7/55huSJH18fLpu251l2TVr1vzyyy8IoZEjR3K53NTU1H/9619FRUX4OU+ePElLS8vMzMQ7ZUF+7ZmKjhw5cuzYsStXrkR/M20VNyNXrFjh5eVlaWnZxvYa3fZPEBgYePHixSlTppw7d87U1FT+OeRndO/duzchISE9PV1HR6eLzmglCEIikdy6dQv/eu3aNS8vr2bPyc3N9fPzs7Gx+fXXX2mahnmtPVNIgiDi4uJcXV3Dw8N37Nih2LOKm3VNTU3BwcGvXr2KiYmR9878cwWt7Z+AJMmkpCRra2snJ6eEhISysjL83g0NDXl5eTNnzoyNjT169KiTk1OXzqMEQSi2k/8OeY8X0DNhGAa3GHNycsaPH3/69Omamho8ClhVVXXq1KkxY8Y8fvz43//+d+/evdsen5Rb7YFD4okTJ3bs2CEUCrlcbnFxcb9+/fh8vqura2RkZL9+/brBao+bN29WV1fLIz/WLy4uLiMjAyE0fvz49evXCwQCBwcHlY+SB7oHJEnW19fHxcWlpaVxOByJRFJSUmJhYUHT9Ny5c5cuXcrj8ZQyQjkhkcIY6L179woKClavXh0VFTVt2jRjY2PUXQ7JaLVJEB4evnv3boTQzJkzU1NTEZwIAijkFpFIdP/+/fPnzx85cuT7778fOXIkn89XIZMovVQK9zghhGxsbHx8fPr27Wtvb29sbNyF+lHbUhtp2RsmH27CDyAwAoq5RUdHx97e/r333uvbt6+TkxOfz1fNCFrlD4GDtbyTt9s34lesWIF7j83MzEBIoFUj5MMeODyqAA1J2UYhbWxsbGxs5KkPaQJoAhBSiSIQEgHQeIsUkgAAQEgAAEBIAAAhAQAAIQEAhAQAAIQEABASAAAQEgBASAAAQEgAACEBAAAhAQAAIQGgGwkplUphqS4AYPCpGdoUsnfv3m3Zow0AegI0Tevp6bXnFZTe5Op//0kQMpmsoqKiT58+fD4f4iTQw8Gn3VRXV5uZmam8HaHqQv43wpIkgtX0AKAmHdorJAAA6lQakgAAQEgAAEBIAAAhAQAAIQEAhAQAAIQEABASAAAQEgBASAAAQEgAACEBAAAhAQAAIQEAhAQAAIQEABASAIC20vr+VHgnAk0Am30AXS9qdaAOdKtv/8cff6xevbqpqYkgCHW9N0EQ7u7uYWFhLMvCjlhAl4AgCIIg9uzZ89NPP6kx07Isy+PxNm/ePHDgwGZOth4hBQKBq6trO3eYVITD4Vy6dOncuXNhYWFwm4Guxblz57hc7vvvvy+RSNT1mhRF6erqtqnKyjCMsbFxaGioer+Vnp5eSkoK3F2gy8HhcLy8vD7++GPtVFk10dIjSbKhoQFuLdBFwbm3A3pAoJcVADoRICQAgJAAALSG0ufkqDwmw+Px8LE8uCu5AxquAKCWjE1RFJfLVTnzK5WxlROSIIgHDx6UlJQoe+IVl8u9ffv206dPr1692mw0hWVZgUAwbNgwgUAA45PqzV5QxrU9Y4tEojt37ohEouaG0PTTp0/v3r2bnZ0tFouVelmpVGpubm5tbd32jK3E2R44ssXFxR0+fFhZIfG3qq2ttbS0ZBhG/vnwEVqlpaUXLlxwcHCADKSWvMWy7PXr1y0tLU1NTSFJ21h+/f777y4uLhYWFjRNK+ZPkiQfPHigp6dnZmam7Mi8VCr19vaOjo5u+2QYJbzCrxgREREeHq7sF6YoKikp6dy5c2lpaYofjiCIpqYmDw+PxsZGyBZqFDIiImLDhg3e3t6QIG2kqanJ3Nw8KytLR0enmZC+vr6TJk0KDQ1V4WQqiqKUmpqmXKBjWZamaQ6Ho0prlaYJgsB18ZYfGjKEeuFwOJqbgdmN4ySfz+fxeC2vUxTF4XBUy/kabENiJ1Vo6ZEkKa+pKr4CSZIymQyajpqIk5AIKoBjoFwh3ExjWRZfgYkBANDDojQkQbesehEEoWzHG9AZgHvWrTzED54/f97U1FRdXc2yLIx/QIQEtGOjWCw+dOiQu7v7pEmTiouLo6KinJ2dv/jii4qKCujgASGBDrWxuLh4woQJ3377rbe39/fff29lZbV27drIyMjff//dyckpJSUF12MhraDKCnSEjZMnT/bx8YmNjeXz+QghDofz1ltveXh4TJ06NSUlZcmSJY2NjYGBgdChDUICmrVRIpEsWLDgww8/jI+PxxfxCBOe58Wy7KxZswwMDAIDA0ePHj1s2DBoT0KVFdAgqampL1++/Prrr1FrnTd4DO29996bPn36l19+iWCIEoQENARW6/jx40FBQXw+//WhLzw8PD8/v7y8HISEKivwD9VOlf+XYZiKioopU6Yovg6e6qWjo6N40dbW1tDQsKSk5I033mjnO8ItAyG7s43Jycm5ubkqjOMTBCEUCv/888/4+HgDAwPFDpvHjx8nJCRkZGTI/SFJsqysLDY2dujQoSpIhacxL1++vH///uAkCNnNnaRpWoUZ9gRB4EWkUqmUpmlFTwiCoCiKpmnFBQpSqVQgEDS7qJSQUN0FIbs5DMP4+/v7+/ur/AoFBQWenp6zZs1SvJibmxsWFubm5ia/UlVVdfHixfj4eHNz83Z+YLhrGiydIQk6g5MqgxDy9PRMSEhAf3Wo4heUSqV48bv8abt37zY1NTUzM8NPa887AiAk8LcEBgY+f/58586df7dZEUmShYWFu3btWrduHUmSMDcAqqwIISQWi2GvZE1EV0NDw++++87Pz09XVzcoKAj91bMq/1lQUODl5TV//nw3NzewUQUaGhqampq6m5B2dnZ4VhegXliWnThxYlJSUmho6I8//hgeHm5ra0tRlFgsLioqSk5OTkxMDAgIiImJgWOOVGP27NmDBw/uVkIyDOPk5OTk5CSTyaCnTu1Csizr6el5/fr1r7/+OjQ0lKbpBw8erFq1Sk9Pb8CAAUePHnVxcUF/7YoEKJu28+fPRx3Vm9VxERJ/H7BRc8k7YMCAhISEmpqaoqKigICARYsWzZo1a8CAAQi6RtWRdbtblRXomHxjYGDg6OjYp0+fd955Z8CAAVBN7VpAL2v3NFMmk+F+CLARhAQAAIQEABBSLUilUqhZqReRSKTGE+l7AizLdoYtgjuFkLq6urBnoXpxdnY2MTGBdGg7NE3r6elp/WMQKkz8V+fbEwTDMJWVlUZGRnw+H+Kk2gpakoT+VaXyYWNjY1VVlZmZmXZnF2pZSHnuQTBWpu4cBjZ2xUzYKYQEAADzf29Us1Po+vEEAAAAAElFTkSuQmCC", "p9_Q117_opt2": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAwCAIAAADl8g+2AAAFX0lEQVR42u2YX0hTbxjHn6mbbs6Of5hmDWOKmGOkiSEz6Z83CiJBF7vYlUUXaYg4pcjpUqjsoovEGxlopKOgVYiICJEXgmFLGU1aLkScg0yduqlrczvndPH8OL/T5uaxDfrxw+fu/Hne83nf9/nzfQ+Ppmn42xYH/wE7gogVhNfr9fl8fxMiEAgIhcKsrKyj7fgrEE1NTQ8fPowQBLu7u21tbZ2dnYejoDmb3W6Pj48HgNzc3Ldv39I07ff7AYAgCJqmKYoaHBw8ceIEACQnJ29ubnIf+QAIr9drMpnm5ubw8sOHD2VlZUhfWVlpNpsRwmQyKZVKvH/58mWz2Yzvm81mk8lEUVRUEN++fQOAgoIC5g5FUc+fPz958iQA4MLweDwej4cr9ObNG7Y7Js7Pnz9jDIG2s7PT3t4uFApx9ikpKd3d3V6vN+i1P4QIBAJcINAWFxcBQCQSrays7PvCvhBBn6Bp+rfsoCiqvLxco9G4XC4uQS2VSgGAz+dzrFc/fvy4ceNGbW1tpOyYnp4WCAQAIJFI+vr6SJKMvBLs7Ii8El6v9/HjxykpKbhyNpst0nbYbLaamhrkKyoq0uv10UO8ePEiLy8Px1SpVHa7nVNgjo+PFxYWMqsVJQTa2bNnJycnD5cdfr+/sbER/RMSElpbW91uN3cIp9PZ0NAQF/dPzGm1WpIkD5eiLpertbUV44MgCBwrKyurv7+fXXn2hQgEAr29venp6QAgEAjEYjEACIXCjo6O3d1dThAkSer1+szMTFyAxsbGjY0Ns9l86dIlnFNpaenU1FQ4iHfv3ikUCnyzpqbGZrN9//69rq4OpyGVSg0GwwEQX79+LS4uxiGqq6utViv76evXr3Nzc7FEqtVqh8PBhlhYWLh69Sr6yuXy8fFxtu/MzMyFCxfwaXl5eVBs/gaxsbGRkZFRWFg4NjYWrpU8evQIMy05Ofn+/fsAIBaL7969m5iYCADp6ek9PT1+v39f91evXslkslOnTgWVr+Dt+Pz5c7ghGGOvMGMJCQkNDQ1Op/PAjvjly5fD9Y4I1tvby4YYGhr646GCIUwmU2gfCrLl5WW1Wo2d8191FBd38+bN1dXVyL5ut5tp9PtDrK+vp6amhnZkxjweT1dXl0gkAoBjx451d3djTOh0OuyoBEE8efJkb28v1JeiqIGBgePHj+fk5Hg8nrAQNpuN0SxXrlyxWCzspy9fvszJycFJX79+fWVlhZ0ddrtdpVIxFXZ0dJTtOzU1de7cOUb1OByOSNuBmgVVWnx8/K1bt9bX12dmZioqKnCI8+fPf/r0KVydmJycLCkpYSe5w+Fg9k4mkxmNRq4Vc2dnR6vVJiUloWAJV2r2rZjscsfn83HvxGLxgwcPwkVb2Ozw+Xy3b9/GOQkEAq1WG1p0I/SOra2t5uZm1H8AcO/evVAtcwDEyMhIfn5+bLuoQqF4//49Jwir1VpVVYVuZWVlBoMheojh4WG5XI5jXrt2bXFxMRLE9PQ0n88HgOzs7GfPnlEUFStl5ff7e3p60tLSACApKWl+fj4sBEmSSqXyzp0729vbXIQudwimDtXX11dVVR3cyrmrbavVilphaWmJu9oOVTfBZ9GgthTOXC6XRqM5c+YMfuP06dM6nc7j8XA6/oZ+4rCHH5Ik+/r6JBIJdk6UF+EKSWxOYD6fz2KxMAp9YmKiqKiIKYgWiwVjYnZ29uLFi3hfqVR+/PiRUUkWiyXasyjbFhYWcMaM6gkKTKPRKJPJMP7X1tZidioPspaWlqdPnzKqJzQ7UHp1dXUdalheND9TA4EAn88nCGJra+von1UsLKrtOPqj+7+E+AVbF6MH4yV93AAAAABJRU5ErkJggg==", "p9_Q119_diagram": "data:image/png;base64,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"};
+
+    const state = {
+      studentId: "",
+      studentName: "",
+      selectedRanges: new Set(["all"]),
+      selectedCount: 50,
+      quizQuestions: [],
+      userAnswers: {}, // quizIndex -> 1|2|3|4
+      currentIndex: 0,
+      elapsedSeconds: 0,
+      timerHandle: null,
+      submittedAt: "",
+      reviewFilter: "all",
+      rangeLabel: "全選 (1～250 題)",
+      fontXL: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(showToast._tid);
+      showToast._tid = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function getPoolQuestions() {
+      if (state.selectedRanges.has("all")) {
+        return QUESTION_BANK.slice();
+      }
+      const list = [];
+      for (const q of QUESTION_BANK) {
+        for (const r of state.selectedRanges) {
+          const [a, b] = r.split("-").map(Number);
+          if (q.id >= a && q.id <= b) {
+            list.push(q);
+            break;
+          }
+        }
+      }
+      return list;
+    }
+
+    function getRangeLabel() {
+      if (state.selectedRanges.has("all")) return "全選 (1～250 題)";
+      const order = ["1-50", "51-100", "101-150", "151-200", "201-250"];
+      return order.filter((r) => state.selectedRanges.has(r)).map((r) => r.replace("-", "～") + "題").join("、");
+    }
+
+    function updateSetupSummary() {
+      const pool = getPoolQuestions();
+      const poolLen = pool.length;
+      $("poolCountBadge").textContent = `目前已選範圍：${poolLen} 題`;
+
+      let drawLen = state.selectedCount === "all" ? poolLen : Math.min(Number(state.selectedCount), poolLen);
+      $("drawCountBadge").textContent = `本次將抽出：${drawLen} 題`;
+
+      if (state.selectedCount !== "all" && Number(state.selectedCount) > poolLen) {
+        $("setupHint").textContent = `⚠️ 您選擇的題數（${state.selectedCount} 題）大於目前範圍總題數（${poolLen} 題），系統將自動抽出該範圍全部 ${poolLen} 題且不重複。`;
+      } else {
+        $("setupHint").textContent = `💡 系統將從「${getRangeLabel()}」共 ${poolLen} 題中隨機抽出 ${drawLen} 題（絕不重複），並維持原始題庫 (1)(2)(3)(4) 選項順序不更動。`;
+      }
+      $("startQuizBtn").disabled = poolLen === 0;
+    }
+
+    function shuffleCopy(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildStemHtml(q) {
+      let html = q.stem;
+      if (q.inlineImg && IMAGE_ASSETS[q.inlineImg]) {
+        const imgTag = `<span class="inline-img-wrap"><img src="${IMAGE_ASSETS[q.inlineImg]}" alt="題目符號圖" /></span>`;
+        if (html.includes("{{IMG}}")) {
+          html = html.replace("{{IMG}}", imgTag);
+        } else {
+          html = html + " " + imgTag;
+        }
+      }
+      return html;
+    }
+
+    function buildMediaHtml(q) {
+      let html = "";
+      if (q.blockImg && IMAGE_ASSETS[q.blockImg]) {
+        html += `<div class="block-img-wrap"><img src="${IMAGE_ASSETS[q.blockImg]}" alt="題目附圖" /></div>`;
+      }
+      if (q.code) {
+        const escaped = q.code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        html += `<pre class="code-block">${escaped}</pre>`;
+      }
+      return html;
+    }
+
+    function buildOptionContentHtml(q, idx) {
+      if (q.optImgs && q.optImgs[idx] && IMAGE_ASSETS[q.optImgs[idx]]) {
+        return `<span class="opt-img-box"><img src="${IMAGE_ASSETS[q.optImgs[idx]]}" alt="選項 (${idx + 1}) 圖示" /></span>`;
+      }
+      return `<span>${q.options[idx]}</span>`;
+    }
+
+    function stripHtmlToText(html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html.replace(/<span class="num">(.*?)<\/span><span class="den">(.*?)<\/span>/g, "($1)/($2)");
+      return (tmp.textContent || "").replace(/\s+/g, " ").trim();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerHandle);
+      state.elapsedSeconds = 0;
+      $("timerBadge").textContent = "⏱ 00:00";
+      state.timerHandle = setInterval(() => {
+        state.elapsedSeconds += 1;
+        $("timerBadge").textContent = "⏱ " + formatTime(state.elapsedSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(state.timerHandle);
+      state.timerHandle = null;
+    }
+
+    function startQuiz(customQuestions) {
+      state.studentId = $("studentIdInput").value.trim() || "未填學號";
+      state.studentName = $("studentNameInput").value.trim() || "未填姓名";
+
+      try {
+        localStorage.setItem("des_quiz_student_id", $("studentIdInput").value.trim());
+        localStorage.setItem("des_quiz_student_name", $("studentNameInput").value.trim());
+      } catch (e) {}
+
+      if (customQuestions) {
+        state.quizQuestions = shuffleCopy(customQuestions);
+        state.rangeLabel = `錯題重練（${state.quizQuestions.length} 題）`;
+      } else {
+        const pool = getPoolQuestions();
+        if (pool.length === 0) {
+          showToast("請至少選擇一個出題範圍");
+          return;
+        }
+        const drawLen = state.selectedCount === "all" ? pool.length : Math.min(Number(state.selectedCount), pool.length);
+        state.quizQuestions = shuffleCopy(pool).slice(0, drawLen);
+        state.rangeLabel = getRangeLabel();
+      }
+
+      state.userAnswers = {};
+      state.currentIndex = 0;
+      $("homeView").classList.add("hidden");
+      $("resultView").classList.add("hidden");
+      $("quizView").classList.remove("hidden");
+      $("navPanel").classList.add("hidden");
+
+      $("quizStudentBadge").textContent = `👤 ${state.studentId} ${state.studentName}`;
+      startTimer();
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderNavGrid() {
+      const grid = $("navGrid");
+      grid.innerHTML = "";
+      state.quizQuestions.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-dot";
+        if (state.userAnswers[idx]) btn.classList.add("answered");
+        if (idx === state.currentIndex) btn.classList.add("current");
+        btn.textContent = idx + 1;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderCurrentQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderCurrentQuestion() {
+      const total = state.quizQuestions.length;
+      const idx = state.currentIndex;
+      const q = state.quizQuestions[idx];
+      const answeredCount = Object.keys(state.userAnswers).length;
+
+      $("quizProgressBadge").textContent = `第 ${idx + 1} / ${total} 題`;
+      $("quizAnsweredBadge").textContent = `已作答 ${answeredCount} / ${total}`;
+      $("quizProgressBar").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+
+      $("qIndexChip").textContent = `第 ${idx + 1} 題`;
+      $("qOrigIdChip").textContent = `原題庫第 ${q.id} 題`;
+
+      const picked = state.userAnswers[idx];
+      if (picked) {
+        $("qAnsweredChip").classList.remove("hidden");
+      } else {
+        $("qAnsweredChip").classList.add("hidden");
+      }
+
+      $("qStem").innerHTML = buildStemHtml(q);
+      $("qMediaArea").innerHTML = buildMediaHtml(q);
+
+      const list = $("qOptionsList");
+      list.innerHTML = "";
+      for (let i = 0; i < 4; i++) {
+        const optNum = i + 1;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-card" + (picked === optNum ? " selected" : "");
+        btn.innerHTML = `<span class="opt-num">${optNum}</span><div style="flex:1;">${buildOptionContentHtml(q, i)}</div>`;
+        btn.addEventListener("click", () => {
+          state.userAnswers[idx] = optNum;
+          renderCurrentQuestion();
+        });
+        list.appendChild(btn);
+      }
+
+      $("prevBtn").disabled = idx === 0;
+      $("nextBtn").disabled = idx === total - 1;
+      $("nextBtn").classList.toggle("hidden", idx === total - 1);
+
+      renderNavGrid();
+    }
+
+    function openSubmitModal() {
+      const total = state.quizQuestions.length;
+      const answered = Object.keys(state.userAnswers).length;
+      const unanswered = total - answered;
+      if (unanswered > 0) {
+        $("modalTitle").textContent = "還有題目尚未作答，確定繳交嗎？";
+        $("modalMessage").textContent = `您已完成 ${answered} / ${total} 題，尚有 ${unanswered} 題未作答。繳交後將立即計算分數並顯示全部詳解。`;
+      } else {
+        $("modalTitle").textContent = "已完成全部題目！確定繳交嗎？";
+        $("modalMessage").textContent = `您已完成全部 ${total} 題，用時 ${formatTime(state.elapsedSeconds)}。繳交後將立即生成分數與完整詳解。`;
+      }
+      $("confirmModal").classList.remove("hidden");
+    }
+
+    function submitQuiz() {
+      $("confirmModal").classList.add("hidden");
+      stopTimer();
+      const now = new Date();
+      state.submittedAt = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+      state.reviewFilter = "all";
+
+      $("quizView").classList.add("hidden");
+      $("resultView").classList.remove("hidden");
+      renderResults();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getGradingStats() {
+      const total = state.quizQuestions.length;
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      state.quizQuestions.forEach((q, idx) => {
+        const picked = state.userAnswers[idx];
+        if (!picked) {
+          unanswered++;
+        } else if (picked === q.ans) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+      const score = total > 0 ? Math.round((correct / total) * 1000) / 10 : 0;
+      return { total, correct, wrong, unanswered, score };
+    }
+
+    function renderResults() {
+      const stats = getGradingStats();
+      $("scoreBig").textContent = `${stats.score} 分`;
+      $("scoreSubText").textContent = `答對 ${stats.correct} 題 ／ 答錯 ${stats.wrong} 題 ／ 未作答 ${stats.unanswered} 題（共 ${stats.total} 題）`;
+
+      $("scoreMetaChips").innerHTML = `
+        <span class="chip chip-sky">🎓 學號：${escapeHtml(state.studentId)}</span>
+        <span class="chip chip-lavender">👤 姓名：${escapeHtml(state.studentName)}</span>
+        <span class="chip chip-mint">📚 範圍：${escapeHtml(state.rangeLabel)}</span>
+        <span class="chip chip-peach">⏱ 用時：${formatTime(state.elapsedSeconds)}</span>
+        <span class="chip chip-butter">🕒 交卷：${state.submittedAt}</span>
+      `;
+
+      // Update filter button counts
+      const tabs = $("reviewFilterTabs").querySelectorAll("button");
+      tabs.forEach((btn) => {
+        const f = btn.dataset.filter;
+        btn.classList.toggle("active", f === state.reviewFilter);
+        if (f === "all") btn.textContent = `全部題目 (${stats.total})`;
+        if (f === "wrong") btn.textContent = `錯題 (${stats.wrong + stats.unanswered})`;
+        if (f === "correct") btn.textContent = `答對 (${stats.correct})`;
+        if (f === "unanswered") btn.textContent = `未作答 (${stats.unanswered})`;
+      });
+
+      $("retryWrongBtn").classList.toggle("hidden", stats.wrong + stats.unanswered === 0);
+
+      const container = $("reviewList");
+      container.innerHTML = "";
+
+      let shown = 0;
+      state.quizQuestions.forEach((q, idx) => {
+        const picked = state.userAnswers[idx] || null;
+        const isCorrect = picked === q.ans;
+        const isUnanswered = picked === null;
+
+        if (state.reviewFilter === "wrong" && isCorrect) return;
+        if (state.reviewFilter === "correct" && !isCorrect) return;
+        if (state.reviewFilter === "unanswered" && !isUnanswered) return;
+        shown++;
+
+        const card = document.createElement("div");
+        card.className = "review-card " + (isCorrect ? "is-correct" : "is-wrong");
+
+        const statusChip = isCorrect
+          ? `<span class="chip chip-mint">✅ 答對</span>`
+          : isUnanswered
+          ? `<span class="chip chip-butter">⚪ 未作答（正解：(${q.ans})）</span>`
+          : `<span class="chip chip-peach">❌ 答錯（你的答案：(${picked}) ／ 正解：(${q.ans})）</span>`;
+
+        let optsHtml = '<div class="options-list" style="gap:10px;">';
+        for (let i = 0; i < 4; i++) {
+          const optNum = i + 1;
+          let cls = "review-opt";
+          let suffix = "";
+          if (optNum === q.ans) {
+            cls += " opt-correct";
+            suffix = `<span style="margin-left:auto;font-size:0.98rem;">✔ 正確答案</span>`;
+          } else if (optNum === picked && picked !== q.ans) {
+            cls += " opt-wrong-pick";
+            suffix = `<span style="margin-left:auto;font-size:0.98rem;">✘ 你的選擇</span>`;
+          }
+          optsHtml += `
+            <div class="${cls}">
+              <span class="opt-num" style="width:36px;height:36px;font-size:1.05rem;">${optNum}</span>
+              <div style="flex:1;">${buildOptionContentHtml(q, i)}</div>
+              ${suffix}
+            </div>
+          `;
+        }
+        optsHtml += "</div>";
+
+        card.innerHTML = `
+          <div class="q-header" style="margin-bottom:14px;padding-bottom:10px;">
+            <div class="meta-chips">
+              <span class="chip chip-lavender">第 ${idx + 1} 題</span>
+              <span class="chip chip-sky">原題庫第 ${q.id} 題</span>
+            </div>
+            ${statusChip}
+          </div>
+          <div class="q-stem" style="margin-bottom:14px;">${buildStemHtml(q)}</div>
+          ${buildMediaHtml(q)}
+          ${optsHtml}
+          <div class="exp-box">
+            <strong>💡 詳解：</strong>${escapeHtml(q.exp)}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (shown === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--ink-soft);font-weight:700;">此篩選條件下沒有題目 🎉</div>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function csvCell(val) {
+      const s = String(val ?? "").replace(/"/g, '""');
+      return `"${s}"`;
+    }
+
+    function downloadCSV() {
+      const stats = getGradingStats();
+      const lines = [];
+      lines.push(["測驗名稱", "技藝競賽設計職群筆試"].map(csvCell).join(","));
+      lines.push(["學號", state.studentId, "姓名", state.studentName].map(csvCell).join(","));
+      lines.push(["出題範圍", state.rangeLabel, "測驗用時", formatTime(state.elapsedSeconds)].map(csvCell).join(","));
+      lines.push(["分數", stats.score, "答對題數", `${stats.correct}/${stats.total}`, "交卷時間", state.submittedAt].map(csvCell).join(","));
+      lines.push("");
+      lines.push(["測驗題號", "原題庫題號", "題目內容", "選項(1)", "選項(2)", "選項(3)", "選項(4)", "你的答案", "正確答案", "作答結果", "詳解"].map(csvCell).join(","));
+
+      state.quizQuestions.forEach((q, idx) => {
+        const picked = state.userAnswers[idx];
+        const stemText = stripHtmlToText(q.stem.replace("{{IMG}}", "[圖形]")) + (q.blockImg ? " [附圖]" : "") + (q.code ? " " + q.code.replace(/\n/g, " / ") : "");
+        const optTexts = [0, 1, 2, 3].map((i) => (q.optImgs || (q.options[i] && q.options[i].includes("<img")) ? `[選項(${i + 1})圖形]` : stripHtmlToText(q.options[i])));
+        const resLabel = !picked ? "未作答" : picked === q.ans ? "答對" : "答錯";
+        lines.push([
+          idx + 1,
+          q.id,
+          stemText,
+          optTexts[0],
+          optTexts[1],
+          optTexts[2],
+          optTexts[3],
+          picked ? `(${picked})` : "未作答",
+          `(${q.ans})`,
+          resLabel,
+          q.exp
+        ].map(csvCell).join(","));
+      });
+
+      const bom = "\uFEFF";
+      const blob = new Blob([bom + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const safeId = (state.studentId || "未填學號").replace(/[\\/:*?"<>|]/g, "_");
+      const safeName = (state.studentName || "未填姓名").replace(/[\\/:*?"<>|]/g, "_");
+      a.download = `${safeId}_${safeName}_技藝競賽設計職群筆試.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast("✅ 已下載 CSV 成績與詳解檔");
+    }
+
+    async function downloadPDF() {
+      // Ensure we export ALL questions regardless of active filter
+      const prevFilter = state.reviewFilter;
+      if (prevFilter !== "all") {
+        state.reviewFilter = "all";
+        renderResults();
+      }
+
+      const safeId = (state.studentId || "未填學號").replace(/[\\/:*?"<>|]/g, "_");
+      const safeName = (state.studentName || "未填姓名").replace(/[\\/:*?"<>|]/g, "_");
+      const filename = `${safeId}_${safeName}_技藝競賽設計職群筆試.pdf`;
+
+      if (typeof window.html2pdf === "function") {
+        showToast("⏳ 正在產生 PDF 檔，請稍候...");
+        const btn = $("downloadPdfBtn");
+        btn.disabled = true;
+        const hideEls = document.querySelectorAll("#pdfExportRoot .no-print");
+        hideEls.forEach((el) => el.classList.add("hidden"));
+        try {
+          await window.html2pdf()
+            .set({
+              margin: [10, 10, 10, 10],
+              filename: filename,
+              image: { type: "jpeg", quality: 0.95 },
+              html2canvas: { scale: 1.8, useCORS: true, logging: false },
+              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+              pagebreak: { mode: ["avoid-all", "css", "legacy"] }
+            })
+            .from($("pdfExportRoot"))
+            .save();
+          showToast("✅ 已下載 PDF 成績與詳解檔");
+        } catch (err) {
+          showToast("⚠️ 改以瀏覽器列印視窗另存 PDF");
+          window.print();
+        } finally {
+          hideEls.forEach((el) => el.classList.remove("hidden"));
+          btn.disabled = false;
+          if (prevFilter !== "all") {
+            state.reviewFilter = prevFilter;
+            renderResults();
+          }
+        }
+      } else {
+        showToast("📄 正在開啟列印視窗，請選擇「另存為 PDF」");
+        window.print();
+        if (prevFilter !== "all") {
+          state.reviewFilter = prevFilter;
+          renderResults();
+        }
+      }
+    }
+
+    // Bind events
+    function init() {
+      // Restore saved student info if available
+      try {
+        const sid = localStorage.getItem("des_quiz_student_id");
+        const sname = localStorage.getItem("des_quiz_student_name");
+        if (sid) $("studentIdInput").value = sid;
+        if (sname) $("studentNameInput").value = sname;
+      } catch (e) {}
+
+      // Font size toggle
+      $("fontToggleBtn").addEventListener("click", () => {
+        state.fontXL = !state.fontXL;
+        document.body.classList.toggle("font-xl", state.fontXL);
+        $("fontToggleBtn").textContent = state.fontXL ? "🔤 恢復標準大字" : "🔤 切換特大字體";
+      });
+
+      // Range buttons
+      const rangeBtns = $("rangeButtons").querySelectorAll("button");
+      rangeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.range;
+          if (val === "all") {
+            state.selectedRanges = new Set(["all"]);
+          } else {
+            state.selectedRanges.delete("all");
+            if (state.selectedRanges.has(val)) {
+              state.selectedRanges.delete(val);
+            } else {
+              state.selectedRanges.add(val);
+            }
+            if (state.selectedRanges.size === 0 || state.selectedRanges.size === 5) {
+              state.selectedRanges = new Set(["all"]);
+            }
+          }
+          rangeBtns.forEach((b) => {
+            b.classList.toggle("active", state.selectedRanges.has(b.dataset.range));
+          });
+          updateSetupSummary();
+        });
+      });
+
+      // Count buttons
+      const countBtns = $("countButtons").querySelectorAll("button");
+      countBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedCount = btn.dataset.count === "all" ? "all" : Number(btn.dataset.count);
+          countBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          updateSetupSummary();
+        });
+      });
+
+      $("startQuizBtn").addEventListener("click", () => startQuiz(null));
+
+      $("prevBtn").addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          renderCurrentQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      $("nextBtn").addEventListener("click", () => {
+        if (state.currentIndex < state.quizQuestions.length - 1) {
+          state.currentIndex += 1;
+          renderCurrentQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      $("submitBtn").addEventListener("click", openSubmitModal);
+      $("modalCancelBtn").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+      $("modalConfirmBtn").addEventListener("click", submitQuiz);
+
+      $("toggleNavBtn").addEventListener("click", () => $("navPanel").classList.toggle("hidden"));
+      $("closeNavBtn").addEventListener("click", () => $("navPanel").classList.add("hidden"));
+
+      // Review filters
+      $("reviewFilterTabs").querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.reviewFilter = btn.dataset.filter;
+          renderResults();
+        });
+      });
+
+      $("downloadCsvBtn").addEventListener("click", downloadCSV);
+      $("downloadPdfBtn").addEventListener("click", downloadPDF);
+      $("printPdfBtn").addEventListener("click", () => window.print());
+
+      $("retryWrongBtn").addEventListener("click", () => {
+        const wrongQs = state.quizQuestions.filter((q, idx) => state.userAnswers[idx] !== q.ans);
+        if (wrongQs.length > 0) startQuiz(wrongQs);
+      });
+
+      $("backHomeBtn").addEventListener("click", () => {
+        stopTimer();
+        $("resultView").classList.add("hidden");
+        $("quizView").classList.add("hidden");
+        $("homeView").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Keyboard navigation during quiz
+      document.addEventListener("keydown", (e) => {
+        if ($("quizView").classList.contains("hidden") || !$("confirmModal").classList.contains("hidden")) return;
+        if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          renderCurrentQuestion();
+        } else if (e.key === "ArrowRight" && state.currentIndex < state.quizQuestions.length - 1) {
+          state.currentIndex += 1;
+          renderCurrentQuestion();
+        } else if (["1", "2", "3", "4"].includes(e.key)) {
+          state.userAnswers[state.currentIndex] = Number(e.key);
+          renderCurrentQuestion();
+        }
+      });
+
+      updateSetupSummary();
+    }
+
+    init();
+  </script>
+</body>
+</html>
